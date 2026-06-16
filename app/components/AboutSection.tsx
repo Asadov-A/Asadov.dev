@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useLanguage } from '../../lib/LanguageContext';
+import { useTranslationStore } from '../../i18n/store';
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { t } = useLanguage();
+  const { t } = useTranslationStore();
 
   useEffect(() => {
     const observer = new IntersectionObserver(

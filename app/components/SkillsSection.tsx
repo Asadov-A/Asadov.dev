@@ -1,9 +1,9 @@
 'use client';
 
-import { useLanguage } from '../../lib/LanguageContext';
+import { useTranslationStore } from '../../i18n/store';
 
 export default function SkillsSection() {
-  const { t, locale } = useLanguage();
+  const { t, locale } = useTranslationStore();
 
   const SKILLS = [
     { 

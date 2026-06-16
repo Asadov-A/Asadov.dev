@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../../lib/LanguageContext';
+import { useTranslationStore } from '../../i18n/store';
 
 export default function HeroSection() {
   const [typedText, setTypedText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
-  const { t } = useLanguage();
+  const { t } = useTranslationStore();
   const contentRef = useRef<HTMLDivElement>(null);
 
   // Typing effect

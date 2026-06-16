@@ -1,9 +1,9 @@
 'use client';
 
-import { useLanguage } from '../../lib/LanguageContext';
+import { useTranslationStore } from '../../i18n/store';
 
 export default function ProjectsSection() {
-  const { t, locale } = useLanguage();
+  const { t, locale } = useTranslationStore();
 
   const getTranslation = (ru: string, uz: string, en: string) => {
     if (locale === 'ru') return ru;
