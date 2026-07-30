@@ -1,0 +1,15 @@
+export declare const SiWebstorm: IconType;
+export declare const SiRefinedgithub: IconType;
+export declare const SiPerplexity: IconType;
+export declare const SiOpenaigym: IconType;
+export declare const SiOpenai: IconType;
+export declare const SiObsidian: IconType;
+export declare const SiNgrok: IconType;
+export declare const SiJetbrains: IconType;
+export declare const SiGooglegemini: IconType;
+export declare const SiGithubsponsors: IconType;
+export declare const SiGithubpages: IconType;
+export declare const SiGithubcopilot: IconType;
+export declare const SiGithubactions: IconType;
+export declare const SiGithub: IconType;
+export declare const SiAnthropic: IconType;

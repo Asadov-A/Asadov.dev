@@ -47,6 +47,11 @@ export const translations = {
       title: "Skills &",
       titleAccent: "Technologies"
     },
+    aiTools: {
+      title: "AI Tools",
+      titleAccent: "I Use",
+      subtitle: "A curated set of AI tools and assistants that supercharge my development workflow."
+    },
     projects: {
       title: "Featured",
       titleAccent: "Projects",
@@ -106,6 +111,11 @@ export const translations = {
       title: "Навыки &",
       titleAccent: "Технологии"
     },
+    aiTools: {
+      title: "ИИ",
+      titleAccent: "Инструменты",
+      subtitle: "Подборка AI-инструментов и ассистентов, которые ускоряют мою разработку."
+    },
     projects: {
       title: "Мои",
       titleAccent: "Проекты",
@@ -149,7 +159,7 @@ export const translations = {
       focusTitle: "Hozirda e'tiborim:",
       focusItems: [
         "Full-stack veb-ilovalar (Next.js + NestJS)",
-        "Ilova arxitekturasi va unumdorlikni optimallashtirish",
+        "Ilova arxitekturasini va unumdorlikni optimallashtirish",
         "G'oyalarni tayyor mahsulotga aylantirish"
       ],
       stats: {
@@ -164,6 +174,11 @@ export const translations = {
     skills: {
       title: "Ko'nikmalar &",
       titleAccent: "Texnologiyalar"
+    },
+    aiTools: {
+      title: "AI",
+      titleAccent: "Vositalar",
+      subtitle: "Ish jarayonimni tezlashtiradigan AI vositalari va yordamchilari to'plami."
     },
     projects: {
       title: "Tanlangan",

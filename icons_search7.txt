@@ -1,0 +1,7 @@
+export declare const TbZodiacGemini: IconType;
+export declare const TbCursorText: IconType;
+export declare const TbCursorOff: IconType;
+export declare const TbBrandVscode: IconType;
+export declare const TbBrandVisualStudio: IconType;
+export declare const TbBrandOpenai: IconType;
+export declare const TbBrandGithubCopilot: IconType;

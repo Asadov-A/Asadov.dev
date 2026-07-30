@@ -18,6 +18,11 @@ export const useTranslationStore = create<TranslationState>()(
     {
       name: 'language-storage',
       partialize: (state) => ({ locale: state.locale }),
+      onRehydrateStorage: () => (state) => {
+        if (state?.locale && state.locale !== 'en') {
+          state.t = translations[state.locale];
+        }
+      },
     }
   )
 );
