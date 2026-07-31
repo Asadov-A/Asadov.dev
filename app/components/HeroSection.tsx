@@ -1,24 +1,26 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useTranslationStore } from '../../i18n/store';
+
+const ROLES = ['Frontend Developer', 'Backend Engineer', 'Game Developer', 'Always Iterating'];
 
 export default function HeroSection() {
   const [typedText, setTypedText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
   const { t } = useTranslationStore();
   const contentRef = useRef<HTMLDivElement>(null);
+  const imageWrapRef = useRef<HTMLDivElement>(null);
 
-  // Typing effect
   useEffect(() => {
-    const roles = ['Frontend Developer', 'Backend Engineer', 'Game Developer', 'Always Iterating'];
     let roleIndex = 0;
     let charIndex = 0;
     let deleting = false;
     let timeoutId: ReturnType<typeof setTimeout>;
 
     const type = () => {
-      const currentRole = roles[roleIndex];
+      const currentRole = ROLES[roleIndex];
 
       if (!deleting) {
         setTypedText(currentRole.slice(0, charIndex + 1));
@@ -34,7 +36,7 @@ export default function HeroSection() {
         charIndex--;
         if (charIndex <= 0) {
           deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
+          roleIndex = (roleIndex + 1) % ROLES.length;
           timeoutId = setTimeout(type, 500);
           return;
         }
@@ -43,10 +45,7 @@ export default function HeroSection() {
     };
 
     timeoutId = setTimeout(type, 1000);
-
-    const cursorInterval = setInterval(() => {
-      setShowCursor((p) => !p);
-    }, 530);
+    const cursorInterval = setInterval(() => setShowCursor((p) => !p), 530);
 
     return () => {
       clearTimeout(timeoutId);
@@ -54,27 +53,70 @@ export default function HeroSection() {
     };
   }, []);
 
-  // Parallax on scroll
   useEffect(() => {
-    const handleScroll = () => {
+    let ticking = false;
+    const DESKTOP_BREAKPOINT = 1024;
+
+    const applyParallax = () => {
       if (contentRef.current) {
-        const scroll = window.scrollY;
-        contentRef.current.style.transform = `translateY(${scroll * 0.15}px)`;
-        contentRef.current.style.opacity = `${1 - scroll / 800}`;
+        if (window.innerWidth < DESKTOP_BREAKPOINT) {
+          contentRef.current.style.transform = 'none';
+          contentRef.current.style.opacity = '1';
+        } else {
+          const scroll = window.scrollY;
+          contentRef.current.style.transform = `translateY(${scroll * 0.15}px)`;
+          contentRef.current.style.opacity = `${Math.max(0, 1 - scroll / 800)}`;
+        }
+      }
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(applyParallax);
+        ticking = true;
       }
     };
+
+    applyParallax();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const wrap = imageWrapRef.current;
+    if (!wrap) return;
+
+    const handleMove = (e: MouseEvent) => {
+      const rect = wrap.getBoundingClientRect();
+      const relX = (e.clientX - rect.left - rect.width / 2) / rect.width;
+      const relY = (e.clientY - rect.top - rect.height / 2) / rect.height;
+      wrap.style.transform = `perspective(800px) rotateY(${relX * 8}deg) rotateX(${-relY * 8}deg)`;
+    };
+
+    const handleLeave = () => {
+      wrap.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+    };
+
+    wrap.addEventListener('mousemove', handleMove);
+    wrap.addEventListener('mouseleave', handleLeave);
+    return () => {
+      wrap.removeEventListener('mousemove', handleMove);
+      wrap.removeEventListener('mouseleave', handleLeave);
+    };
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden py-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden py-12 md:py-20"
     >
-      {/* Decorative orbs */}
       <div
-        className="absolute animate-float"
+        className="absolute animate-float pointer-events-none"
         style={{
           width: '500px',
           height: '500px',
@@ -86,7 +128,7 @@ export default function HeroSection() {
         }}
       />
       <div
-        className="absolute animate-float"
+        className="absolute animate-float pointer-events-none"
         style={{
           width: '450px',
           height: '450px',
@@ -99,22 +141,21 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Content Container */}
-      <div ref={contentRef} className="relative z-10 max-w-[1200px] mx-auto px-6 w-full transition-all duration-300">
-        <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+      <div ref={contentRef} className="relative z-10 max-w-[1200px] mx-auto px-6 w-full will-change-transform">
+        <div className="flex flex-col-reverse lg:grid lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center">
           
-          {/* Text Content */}
-          <div className="text-left space-y-6">
-          {/* Subtitle / Friendly Greeting */}
-            <p className="text-accent text-lg md:text-xl font-semibold tracking-wide animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+          <div className="text-left space-y-6 w-full">
+            <p
+              className="text-accent text-lg md:text-xl font-semibold tracking-wide animate-fade-in-up"
+              style={{ animationDelay: '0.1s' }}
+            >
               {t.hero.subtitle}
             </p>
 
-            {/* Main heading */}
             <h1
               className="animate-fade-in-up"
               style={{
-                fontSize: 'clamp(2.5rem, 5vw, 4.2rem)',
+                fontSize: 'clamp(2.3rem, 5vw, 4.2rem)',
                 fontWeight: 900,
                 lineHeight: 1.1,
                 letterSpacing: '-0.03em',
@@ -125,12 +166,11 @@ export default function HeroSection() {
               <span className="gradient-text">{t.hero.titleAccent}</span>
             </h1>
 
-            {/* Typing effect */}
             <div
               className="animate-fade-in-up"
               style={{
                 animationDelay: '0.2s',
-                fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)',
+                fontSize: 'clamp(1rem, 2.5vw, 1.4rem)',
                 color: 'var(--text-muted)',
                 fontFamily: 'var(--font-mono)',
                 minHeight: '1.5em',
@@ -139,6 +179,7 @@ export default function HeroSection() {
               <span style={{ color: 'var(--accent)' }}>{'> '}</span>
               <span style={{ color: 'var(--text-secondary)' }}>{typedText}</span>
               <span
+                aria-hidden
                 style={{
                   borderRight: '2px solid',
                   borderColor: showCursor ? 'var(--accent)' : 'transparent',
@@ -150,33 +191,28 @@ export default function HeroSection() {
               </span>
             </div>
 
-            {/* Description */}
             <p
-              className="animate-fade-in-up text-text-secondary"
+              className="animate-fade-in-up"
               style={{
                 animationDelay: '0.3s',
                 color: 'var(--text-secondary)',
-                fontSize: '1.1rem',
+                fontSize: '1.05rem',
                 lineHeight: 1.6,
               }}
             >
               {t.hero.description}
             </p>
 
-            {/* CTA Buttons */}
-            <div
-              className="flex flex-wrap gap-4 animate-fade-in-up pt-4"
-              style={{ animationDelay: '0.4s' }}
-            >
-              <a href="#projects" className="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="flex flex-wrap gap-4 animate-fade-in-up pt-2" style={{ animationDelay: '0.4s' }}>
+              <a href="#projects" className="btn btn-primary group">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
                 {t.hero.ctaProjects}
               </a>
-              <a href="#contact" className="btn btn-outline">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <a href="#contact" className="btn btn-outline group">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -185,34 +221,44 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Photo Section (Right column) */}
-          <div className="relative flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: '0.5s' }}>
-            <div className="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-3xl glow-border p-1.5 shadow-2xl bg-surface/30 backdrop-blur-sm">
+          <div className="relative flex justify-center lg:justify-end animate-fade-in w-full" style={{ animationDelay: '0.5s' }}>
+            <div
+              ref={imageWrapRef}
+              className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-3xl glow-border p-1.5 shadow-2xl bg-surface/30 backdrop-blur-sm transition-transform duration-200 ease-out"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
               <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-inner">
-                <img
+                <Image
                   src="/me.jpg"
                   alt="Asadbek Asadov"
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  onError={(e) => {
-                    // fallback if image not found
-                    e.currentTarget.style.display = 'none';
-                  }}
+                  fill
+                  sizes="(max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                  priority
+                  quality={90}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bg-primary/40 via-transparent to-transparent pointer-events-none" />
               </div>
-              
-              {/* Corner decorative tag */}
-              <div 
-                className="absolute -bottom-4 -left-4 rounded-2xl border border-default px-4 py-2 glass shadow-lg text-xs font-mono font-bold"
+
+              <div
+                className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 rounded-2xl border border-default px-3 py-1.5 sm:px-4 sm:py-2 glass shadow-lg text-xs font-mono font-bold z-20"
                 style={{ color: 'var(--accent-secondary)' }}
               >
                 14 y.o. Developer
+              </div>
+
+              <div
+                className="absolute -top-3 -right-3 rounded-full border border-default w-10 h-10 sm:w-11 sm:h-11 glass shadow-lg flex items-center justify-center z-20"
+                style={{ color: 'var(--accent)' }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
               </div>
             </div>
           </div>
 
         </div>
-
       </div>
     </section>
   );

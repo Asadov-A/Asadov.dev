@@ -7,9 +7,10 @@ export const translations = {
       about: "About",
       skills: "Skills",
       projects: "Projects",
+      aiTools: "AI Tools",
       contact: "Contact"
     },
-    logo: "Asadov's Portfolio",
+    logo: "AsadovDev.uz",
     hero: {
       badge: "Available for work",
       title: "Building Purposeful",
@@ -71,9 +72,10 @@ export const translations = {
       about: "Обо мне",
       skills: "Навыки",
       projects: "Проекты",
+      aiTools: "ИИ Инструменты",
       contact: "Контакты"
     },
-    logo: "Портфолио Асадова",
+    logo: "AsadovDev.uz",
     hero: {
       badge: "Открыт для предложений",
       title: "Создаю качественные",
@@ -135,9 +137,10 @@ export const translations = {
       about: "Men haqimda",
       skills: "Ko'nikmalar",
       projects: "Loyihalar",
+      aiTools: "AI Vositalar",
       contact: "Aloqa"
     },
-    logo: "Asadov Portfoliosi",
+    logo: "AsadovDev.uz",
     hero: {
       badge: "Loyihalar uchun ochiq",
       title: "Foydali Raqamli",
