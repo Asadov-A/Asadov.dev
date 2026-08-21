@@ -59,29 +59,83 @@ function KimiIcon({ size }: { size: number }) {
 
 function DevinIcon({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect width="24" height="24" rx="5" fill="#010204" />
-      <path d="M6.25 6.5h6.15c3.45 0 5.35 2.1 5.35 5.5s-1.9 5.5-5.35 5.5H6.25v-11Zm3.25 2.9v5.2h2.65c1.5 0 2.3-.95 2.3-2.6s-.8-2.6-2.3-2.6H9.5Z" fill="#fff" />
+    <svg width={size} height={size} fill="currentColor" fillRule="evenodd" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2.033 9.867l2.554 1.483a.589.589 0 00.592 0l2.554-1.483.01-.008a.608.608 0 00.11-.084l.013-.015a.631.631 0 00.076-.1c.003-.005.008-.01.01-.016a.558.558 0 00.052-.125l.007-.028a.611.611 0 00.019-.14V7.868c0-.572.307-1.105.8-1.392a1.595 1.595 0 011.598 0l1.277.742a.54.54 0 00.129.053l.028.01c.044.01.088.015.133.016h.006l.013-.002a.587.587 0 00.27-.074l.011-.004 2.554-1.483a.596.596 0 00.297-.516V2.253a.595.595 0 00-.297-.516L12.293.257a.587.587 0 00-.591 0L9.148 1.737l-.01.01a.609.609 0 00-.109.083l-.014.015a.632.632 0 00-.076.1c-.003.005-.008.01-.01.016a.57.57 0 00-.052.124l-.007.028a.612.612 0 00-.018.14v1.483c0 .572-.307 1.105-.8 1.393a1.597 1.597 0 01-1.599 0l-1.276-.742a.603.603 0 00-.13-.053l-.028-.008a.658.658 0 00-.133-.018h-.02a.57.57 0 00-.269.074c-.003.002-.008.002-.012.005L2.033 5.872a.596.596 0 00-.297.515v2.966c0 .213.113.41.297.515z" />
+      <path d="M15.943 10.607a1.596 1.596 0 011.599 0l1.276.74c.041.025.085.04.13.055l.028.008c.043.01.088.016.133.018h.005c.005 0 .01-.002.014-.003a.474.474 0 00.122-.016l.021-.005a.616.616 0 00.126-.052c.004-.002.009-.002.013-.005l2.554-1.482a.597.597 0 00.297-.516V6.383a.596.596 0 00-.297-.515l-2.552-1.483a.587.587 0 00-.592 0l-2.553 1.482-.011.008a.61.61 0 00-.108.084l-.014.016a.637.637 0 00-.076.1c-.003.005-.008.01-.01.016a.57.57 0 00-.052.124l-.007.029a.612.612 0 00-.018.14v1.482c0 .572-.307 1.105-.8 1.393a1.597 1.597 0 01-1.599 0l-1.276-.742a.584.584 0 00-.13-.053l-.028-.008a.62.62 0 00-.133-.018h-.02a.587.587 0 00-.269.074l-.012.004L9.15 10a.596.596 0 00-.296.516v2.966c0 .212.112.409.296.515l2.554 1.483s.008.002.012.005c.04.022.082.04.126.052l.02.004a.57.57 0 00.123.017l.014.002h.006c.054 0 .108-.01.16-.025a.587.587 0 00.13-.054l1.277-.741a1.597 1.597 0 012.398 1.392v1.482c0 .049.007.095.019.14l.007.028a.619.619 0 00.051.125c.004.006.008.01.01.016a.6.6 0 00.076.1l.014.015c.033.032.069.06.108.084.004.002.006.006.011.008l2.554 1.483a.59.59 0 00.593 0l2.554-1.483a.597.597 0 00.296-.516v-2.965a.595.595 0 00-.296-.516l-2.554-1.483s-.008-.002-.012-.005a.54.54 0 00-.126-.051c-.007-.003-.013-.003-.02-.005a.635.635 0 00-.125-.017h-.018a.557.557 0 00-.16.026.588.588 0 00-.13.053l-1.276.742a1.595 1.595 0 01-1.598 0 1.615 1.615 0 010-2.785l-.005-.001z" />
+      <path d="M14.848 18.265l-2.554-1.482-.012-.005a.526.526 0 00-.126-.052c-.007-.002-.014-.002-.02-.005a.64.64 0 00-.124-.017h-.02a.56.56 0 00-.16.026.588.588 0 00-.13.053l-1.276.742a1.594 1.594 0 01-1.598 0c-.493-.286-.8-.82-.8-1.393V14.65a.563.563 0 00-.018-.14l-.008-.028a.604.604 0 00-.051-.124l-.01-.017a.603.603 0 00-.076-.1l-.014-.015a.596.596 0 00-.109-.084c-.003-.002-.005-.006-.01-.008L5.178 12.65a.587.587 0 00-.591 0l-2.554 1.483a.596.596 0 00-.297.516v2.965c0 .213.113.41.297.516l2.554 1.483.012.004a.618.618 0 00.267.074l.016.002h.007a.55.55 0 00.16-.026.584.584 0 00.129-.053l1.277-.742a1.597 1.597 0 012.398 1.393v1.482c0 .05.007.095.019.14l.007.028c.013.044.03.085.051.125l.01.016c.022.036.047.07.076.1l.014.015c.032.032.069.06.109.084l.01.008 2.554 1.483a.587.587 0 00.593 0l2.554-1.483a.596.596 0 00.296-.515v-2.966a.596.596 0 00-.296-.516h-.002z" />
+    </svg>
+  );
+}
+
+function TraeIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} fill="currentColor" fillRule="evenodd" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M24 20.541H3.428v-3.426H0V3.4h24V20.54zM3.428 17.115h17.144V6.827H3.428v10.288zm8.573-5.196l-2.425 2.424-2.424-2.424 2.424-2.424 2.425 2.424zm6.857-.001l-2.424 2.423-2.425-2.423 2.425-2.425 2.424 2.425z" />
     </svg>
   );
 }
 
 function AntigravityIcon({ size }: { size: number }) {
-  const maskId = useId();
-
   return (
-    <svg width={size} height={size} viewBox="0 0 16 15" fill="none" aria-hidden="true">
-      <mask id={maskId} style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="15">
-        <path d="M14.0777 13.984C14.945 14.6345 16.2458 14.2008 15.0533 13.0084C11.476 9.53949 12.2349 0 7.79033 0C3.34579 0 4.10461 9.53949.527295 13.0084C-.773543 14.3092.635692 14.6345 1.50293 13.984C4.86344 11.7076 4.64663 7.69664 7.79033 7.69664C10.934 7.69664 10.7172 11.7076 14.0777 13.984Z" fill="#000" />
-      </mask>
-      <g mask={`url(#${maskId})`}>
-        <path d="M1.66508-5.94539C.254213-2.80254 1.7978.951609 5.11277 2.43973C8.42774 3.92785 12.2588 2.58642 13.6696-.556431C15.0805-3.69928 13.5369-7.45343 10.222-8.94155C6.90699-10.4297 3.07594-9.08824 1.66508-5.94539Z" fill="#FBBC04" />
-        <path d="M9.88233 4.36642C10.5673 7.31568 13.566 9.13902 16.5801 8.43896C19.5942 7.73891 21.4823 4.78056 20.7973 1.83131C20.1123-1.11795 17.1136-2.94128 14.0995-2.24123C11.0854-1.54118 9.19733 1.41717 9.88233 4.36642Z" fill="#FC413D" />
-        <path d="M-4.92402 8.86746C-2.75421 11.0837.982691 10.9438 3.42257 8.55507C5.86246 6.1663 6.08139 2.43321 3.91158.216963C1.74177-1.99928-1.99513-1.85942-4.43501.529349C-6.87489 2.91812-7.09383 6.65122-4.92402 8.86746Z" fill="#00B95C" />
-        <path d="M-2.11428 24.3903C-5.52984 23.0496.307266 12.0177 1.75874 8.32038C3.21024 4.62304 7.15576 2.71272 10.5713 4.05357C13.9869 5.39442 18.0354 12.7796 16.5838 16.477C15.1323 20.1743 1.30129 25.7311-2.11428 24.3903Z" fill="#3186FF" />
-        <path d="M-.658907-3.2306C-.922679-.906781 1.07986 1.22861 3.81388 1.53894C6.54791 1.84927 8.97811.217009 9.24188-2.10681C9.50565-4.43063 7.50312-6.56602 4.76909-6.87635C2.03506-7.18667-.395135-5.55442-.658907-3.2306Z" fill="#FFE432" />
-        <path d="M18.5814 10.6598C17.6669 11.727 15.2806 11.1828 13.2514 9.44417C11.2222 7.70556 10.3185 5.43097 11.2329 4.3637C12.1473 3.29646 14.5336 3.84069 16.5628 5.57928C18.592 7.31789 19.4958 9.59249 18.5814 10.6598Z" fill="#749BFF" />
-      </g>
+    <svg width={size} height={size} fill="currentColor" fillRule="evenodd" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z" />
+    </svg>
+  );
+}
+
+function KiroIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 256 256" aria-hidden="true">
+      <path d="m200.1 0h-144.2c-30.77 0-55.81 26.13-55.81 55.81v144.1c0 30.84 25.08 56 55.81 56h144.1c30.92 0 56-25.08 56-55.93v-144.2c0-29.68-24.42-55.81-55.87-55.81z" fill="#993FF5" />
+      <path d="m195.9 107.8c-2.84-27.64-18.85-62.98-60.73-64.4h-3.09c-29.9 0-52.18 21.88-56.84 52.31-2.68 9.26-2.46 20.79-4.86 35.12-2.48 14.9-7.38 20.23-10.77 28.96-1.88 5.11-1.19 17.58 10.84 18.65 6.63.59 14.92-2.78 15.03-3.96-2.25 4.59-5.08 12.84-4.78 19.82.6 11.64 8.71 17.78 21.25 17.78 14.07 0 24.1-8.4 30.32-12.14 3.01 7.78 6.93 12.14 14.41 12.14 13.02 0 27.47-13.13 33.84-23.58 11.19-19.55 18.26-42.4 16.17-71.32-.08-2.87-.35-6.08-.79-9.38z" fill="#FEFFFE" />
+      <path d="m135.1 90.55c-7.28-.54-7.85 8.36-7.85 14.05 0 6.08 1.6 13.14 7.96 13.14 6.6 0 8.92-8.08 8.92-13.14 0-5.56-1.59-14.05-9.03-14.05z" fill="#010202" />
+      <path d="m164.4 90.55c-7.27-.54-8.66 7.59-8.66 14.05 0 5.82 1.51 13.14 8.07 13.14 7.38 0 8.83-9.57 8.83-13.14 0-5.89-2.01-14.05-8.24-14.05z" fill="#010202" />
+    </svg>
+  );
+}
+
+function OpenCodeIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 240 300" fill="none" aria-hidden="true">
+      <path d="M180 240H60V120H180V240Z" fill="#CFCECD" />
+      <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#211E1E" />
+    </svg>
+  );
+}
+
+function TesseractIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7 12 2Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 12 12 2M12 12 20.66 17M12 12 3.34 17"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 6 17.2 9 17.2 15 12 18 6.8 15 6.8 9 12 6Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 12 12 6M12 12 17.2 15M12 12 6.8 15"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 2 12 6M20.66 7 17.2 9M20.66 17 17.2 15M12 22 12 18M3.34 17 6.8 15M3.34 7 6.8 9"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -251,6 +305,42 @@ const TOOLS: ToolInfo[] = [
     category: { en: 'AI Coding', ru: 'AI-кодинг', uz: 'AI kodlash' }, 
     description: { en: 'OpenAI Codex — AI system that translates natural language into code.', ru: 'OpenAI Codex — AI, переводящий естественный язык в код.', uz: 'OpenAI Codex — tabiiy tilni kodga tarjima qiluvchi AI tizimi.' }, 
     useCase: { en: 'Natural language to code translation, API integration, and scripting.', ru: 'Перевод естественного языка в код, интеграция API, скриптинг.', uz: 'Tabiiy tildan kodga tarjima, API integratsiyasi, skriptlar.' } 
+  },
+  {
+    id: 'kiro',
+    name: 'Kiro',
+    customIcon: KiroIcon,
+    color: '#993FF5',
+    category: { en: 'AI IDE', ru: 'AI IDE', uz: 'AI IDE' },
+    description: { en: 'Spec-driven AI IDE for turning product ideas into structured software.', ru: 'AI IDE с подходом spec-driven для превращения идей в структурированные продукты.', uz: 'Mahsulot g\'oyalarini tartibli dasturiy ta\'minotga aylantiruvchi spec-driven AI IDE.' },
+    useCase: { en: 'Planning features, writing specifications, and building software with an AI pair programmer.', ru: 'Планирование функций, написание спецификаций и разработка вместе с AI-напарником.', uz: 'Funksiyalarni rejalash, spetsifikatsiyalar yozish va AI hamkor bilan dastur yaratish.' }
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode',
+    customIcon: OpenCodeIcon,
+    color: '#F5F5F5',
+    category: { en: 'AI Coding Agent', ru: 'AI-агент кода', uz: 'AI kod agenti' },
+    description: { en: 'Open-source AI coding agent for working with code directly from the terminal.', ru: 'Открытый AI-агент для работы с кодом прямо из терминала.', uz: 'Terminaldan to\'g\'ridan-to\'g\'ri kod bilan ishlash uchun ochiq manbali AI agent.' },
+    useCase: { en: 'Terminal-first coding, codebase exploration, and implementation workflows.', ru: 'Терминальная разработка, изучение кодовой базы и реализация задач.', uz: 'Terminalda kodlash, kod bazasini o\'rganish va vazifalarni amalga oshirish.' }
+  },
+  {
+    id: 'trae',
+    name: 'TRAE',
+    customIcon: TraeIcon,
+    color: '#7C5CFC',
+    category: { en: 'AI IDE', ru: 'AI IDE', uz: 'AI IDE' },
+    description: { en: 'AI-native IDE that combines chat, code generation, and agentic workflows.', ru: 'AI-ориентированная IDE с чатом, генерацией кода и агентными сценариями.', uz: 'Chat, kod generatsiyasi va agent ish jarayonlarini birlashtirgan AI IDE.' },
+    useCase: { en: 'Rapid prototyping, collaborative coding, and multi-step development tasks.', ru: 'Быстрый прототипинг, совместное программирование и многошаговые задачи.', uz: 'Tez prototiplash, hamkorlikda kodlash va ko\'p bosqichli ishlab chiqish.' }
+  },
+  {
+    id: 'tesseract-ai',
+    name: 'Tesseract AI',
+    customIcon: TesseractIcon,
+    color: '#00D2FF',
+    category: { en: 'Personal AI Hub', ru: 'Личный AI-хаб', uz: 'Shaxsiy AI xab' },
+    description: { en: 'My personal AI hub for bringing tools, models, and experiments into one place.', ru: 'Мой личный AI-хаб, объединяющий инструменты, модели и эксперименты в одном месте.', uz: 'Vositalar, modellar va tajribalarni bir joyga jamlaydigan shaxsiy AI xabim.' },
+    useCase: { en: 'Central workspace for exploring AI tools and shaping my development workflow.', ru: 'Центральное пространство для экспериментов с AI-инструментами и настройки рабочего процесса.', uz: 'AI vositalarini sinash va ish jarayonimni shakllantirish uchun markaziy makon.' }
   },
 ];
 

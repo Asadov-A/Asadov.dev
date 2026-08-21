@@ -163,7 +163,7 @@ export default function HeroSection() {
             >
               <span style={{ color: 'var(--text-primary)' }}>{t.hero.title} </span>
               <br className="hidden sm:inline" />
-              <span className="gradient-text">{t.hero.titleAccent}</span>
+              <span className="gradient-text">{t.hero.titleAccent}</span> 
             </h1>
 
             <div
