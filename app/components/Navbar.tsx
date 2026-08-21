@@ -35,7 +35,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const allIds = [...NAV_ITEMS.map((i) => i.id), 'contact'];
+    const allIds = ['hero', 'about', 'skills', 'ai-tools', 'projects', 'contact'];
     const observers: IntersectionObserver[] = [];
     allIds.forEach((id) => {
       const el = document.getElementById(id);

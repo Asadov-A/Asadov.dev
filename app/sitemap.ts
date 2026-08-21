@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://asadovdev.vercel.app',
+      url: 'https://asadovdev.uz',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,

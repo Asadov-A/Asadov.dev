@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslationStore } from '../../i18n/store';
 import { VscVscode } from 'react-icons/vsc';
 import { 

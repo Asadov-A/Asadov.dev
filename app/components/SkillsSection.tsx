@@ -4,7 +4,7 @@ import { useTranslationStore } from '../../i18n/store';
 import {
   SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss,
   SiNodedotjs, SiNestjs, SiExpress, SiMongodb, SiPython,
-  SiUnity, SiSharp, SiGit, SiVercel, SiFigma, SiHtml5, SiCss
+  SiUnity, SiSharp, SiGit, SiVercel, SiFigma, SiRender, SiHtml5, SiCss
 } from 'react-icons/si';
 import { IconType } from 'react-icons';
 
@@ -61,6 +61,7 @@ export default function SkillsSection() {
         { name: 'Git', icon: SiGit, color: '#F05032' },
         { name: 'Vercel', icon: SiVercel, color: '#ffffff' },
         { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
+        { name: 'Render', icon: SiRender, color: '#46E3B7' },
       ]
     }
   ];
@@ -99,7 +100,7 @@ export default function SkillsSection() {
                         backgroundColor: needsDarkChip(skill.color) ? 'rgba(24,24,28,0.92)' : `${skill.color}15`,
                       }}
                     >
-                      <skill.icon style={{ color: skill.color, fontSize: '1.1rem' }} />
+                      <skill.icon aria-hidden="true" focusable="false" style={{ color: skill.color, fontSize: '1.1rem' }} />
                     </div>
                     <span className="skill-item-name">{skill.name}</span>
                   </div>

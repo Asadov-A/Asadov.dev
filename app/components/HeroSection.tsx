@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTranslationStore } from '../../i18n/store';
+import { getAge, withAge } from '../lib/age';
 
 const ROLES = ['Frontend Developer', 'Backend Engineer', 'Game Developer', 'Always Iterating'];
 
 export default function HeroSection() {
+  const age = getAge();
   const [typedText, setTypedText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
   const { t } = useTranslationStore();
@@ -200,7 +202,7 @@ export default function HeroSection() {
                 lineHeight: 1.6,
               }}
             >
-              {t.hero.description}
+              {withAge(t.hero.description, age)}
             </p>
 
             <div className="flex flex-wrap gap-4 animate-fade-in-up pt-2" style={{ animationDelay: '0.4s' }}>
@@ -229,7 +231,7 @@ export default function HeroSection() {
             >
               <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-inner">
                 <Image
-                  src="/me.jpg"
+                  src="/images/me.jpg"
                   alt="Asadbek Asadov"
                   fill
                   sizes="(max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
@@ -244,7 +246,7 @@ export default function HeroSection() {
                 className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 rounded-2xl border border-default px-3 py-1.5 sm:px-4 sm:py-2 glass shadow-lg text-xs font-mono font-bold z-20"
                 style={{ color: 'var(--accent-secondary)' }}
               >
-                14 y.o. Developer
+                {age} y.o. Developer
               </div>
 
               <div

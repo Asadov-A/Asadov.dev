@@ -115,7 +115,7 @@ function SocialCard({ social, index }: { social: (typeof SOCIALS)[number]; index
       whileHover={{ y: -4, scale: 1.015 }}
       className="relative p-5 rounded-2xl glass border-default hover:border-[var(--border-accent)] transition-colors duration-300 group shadow-sm flex items-center gap-4 overflow-hidden"
       style={{
-        // @ts-expect-error
+        // @ts-expect-error CSS custom properties are not part of React.CSSProperties.
         '--mouse-x': '50%',
         '--mouse-y': '50%',
       }}

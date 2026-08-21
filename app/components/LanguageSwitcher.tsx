@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useTranslationStore } from '../../i18n/store';
 import { Locale } from '../../i18n/translations';
 
@@ -16,10 +17,11 @@ function FlagImg({ countryCode, size = 24 }: { countryCode: string; size?: numbe
       className="rounded-full overflow-hidden flex-shrink-0"
       style={{ width: size, height: size }}
     >
-      <img
+      <Image
         src={`https://flagcdn.com/w80/${countryCode}.png`}
-        srcSet={`https://flagcdn.com/w160/${countryCode}.png 2x`}
-        alt={countryCode.toUpperCase()}
+        alt=""
+        width={size}
+        height={size}
         loading="lazy"
         className="w-full h-full object-cover"
       />
@@ -55,6 +57,7 @@ export default function LanguageSwitcher() {
         onClick={() => setIsOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-label={`Select language, current language: ${current?.label ?? 'English'}`}
         className="w-9 h-9 md:w-auto md:px-4 flex items-center justify-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-secondary)] hover:border-accent transition-all duration-200"
       >
         {current && <FlagImg countryCode={current.countryCode} size={22} />}

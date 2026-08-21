@@ -1,5 +1,3 @@
-'use client';
-
 import ParticleField from './components/ParticleField';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
@@ -31,7 +29,7 @@ export default function Home() {
       <footer className="relative z-10 py-8 text-center text-xs text-muted border-t border-subtle bg-secondary/20">
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4" style={{ color: 'var(--text-muted)' }}>
           <div>
-            © {new Date().getFullYear()} AsadovDev.uz. Crafted with Next.js & Tailwind.
+            © {new Date().getFullYear()} AsadovDev.uz. Crafted with Next.js &amp; Tailwind.
           </div>
           <div className="flex gap-4">
             <a href="https://github.com/Asadov-A" target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">GitHub</a>
