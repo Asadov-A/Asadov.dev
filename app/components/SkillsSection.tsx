@@ -2,8 +2,8 @@
 
 import { useTranslationStore } from '../../i18n/store';
 import {
-  SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss,
-  SiNodedotjs, SiNestjs, SiExpress, SiMongodb, SiPython,
+  SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiVuedotjs, SiNuxt, SiTailwindcss,
+  SiNodedotjs, SiExpress, SiPostgresql, SiSqlite, SiPython,
   SiUnity, SiSharp, SiGit, SiVercel, SiFigma, SiRender, SiHtml5, SiCss
 } from 'react-icons/si';
 import { IconType } from 'react-icons';
@@ -38,6 +38,8 @@ export default function SkillsSection() {
         { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
         { name: 'React', icon: SiReact, color: '#61DAFB' },
         { name: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
+        { name: 'Vue.js', icon: SiVuedotjs, color: '#42B883' },
+        { name: 'Nuxt.js', icon: SiNuxt, color: '#00DC82' },
         { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
       ]
     },
@@ -46,10 +48,10 @@ export default function SkillsSection() {
       icon: '⚙️',
       skills: [
         { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
-        { name: 'NestJS', icon: SiNestjs, color: '#E0234E' },
         { name: 'Express', icon: SiExpress, color: '#ffffff' },
         { name: 'Python', icon: SiPython, color: '#3776AB' },
-        { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+        { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+        { name: 'LiteSQL', icon: SiSqlite, color: '#003B57' },
       ]
     },
     {

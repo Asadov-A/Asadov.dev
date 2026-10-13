@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     default: "Asadbek Asadov | AsadovDev.uz",
     template: "%s | AsadovDev.uz",
   },
-  description: "Asadbek Asadov (AsadovDev) is a full-stack developer from Uzbekistan building fast web applications with Next.js, React, TypeScript, Node.js, and NestJS.",
-  keywords: ["Асадов", "Асадбек", "Asadov", "Asadbek", "Asadovdev", "Asadbekdev", "Asadov dev", "Asadov developer", "ischi24 founder", "full-stack developer Uzbekistan", "Next.js developer", "React developer"],
+  description: "Asadbek Asadov (AsadovDev) is a full-stack developer from Uzbekistan building fast web applications with Next.js, React, Vue.js, Nuxt.js, TypeScript, Node.js, Express, PostgreSQL, and LiteSQL.",
+  keywords: ["Асадов", "Асадбек", "Asadov", "Asadbek", "Asadovdev", "Asadbekdev", "Asadov dev", "Asadov developer", "ischi24 founder", "full-stack developer Uzbekistan", "Next.js developer", "React developer", "Vue.js developer", "Nuxt.js developer", "Node.js developer", "Express developer", "PostgreSQL", "LiteSQL"],
   alternates: { canonical: "https://asadovdev.uz" },
   category: "technology",
   authors: [{ name: "Asadbek Asadov" }],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     title: "Asadbek Asadov | Full-Stack Developer",
-    description: "Full-stack developer from Uzbekistan building fast, purposeful web applications.",
+    description: "Full-stack developer from Uzbekistan building fast, purposeful web applications with Next.js, React, Vue.js, Nuxt.js, Node.js, Express, PostgreSQL, and LiteSQL.",
     type: "website",
     locale: "en_US",
     url: "https://asadovdev.uz",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Asadbek Asadov | Full-Stack Developer",
-    description: "Full-stack developer from Uzbekistan building fast, purposeful web applications.",
+    description: "Full-stack developer from Uzbekistan building fast, purposeful web applications with Next.js, React, Vue.js, Nuxt.js, Node.js, Express, PostgreSQL, and LiteSQL.",
   },
 };
 
@@ -63,13 +63,13 @@ export default function RootLayout({
               alternateName: ["Асадбек Асадов", "AsadovDev", "Asadbekdev"],
               url: "https://asadovdev.uz",
               jobTitle: "Full-Stack Developer",
-              description: "Full-stack developer from Uzbekistan specializing in Next.js, React, TypeScript, Node.js, and NestJS.",
+              description: "Full-stack developer from Uzbekistan specializing in Next.js, React, Vue.js, Nuxt.js, TypeScript, Node.js, Express, PostgreSQL, and LiteSQL.",
               sameAs: [
                 "https://github.com/Asadov-A",
                 "https://www.linkedin.com/in/asadbek-asadov-a99a1a396/",
                 "https://x.com/Asadbek1234500",
               ],
-              knowsAbout: ["Next.js", "React", "TypeScript", "Node.js", "NestJS", "Unity"],
+              knowsAbout: ["Next.js", "React", "Vue.js", "Nuxt.js", "TypeScript", "Node.js", "Express", "PostgreSQL", "LiteSQL", "Unity"],
             }),
           }}
         />

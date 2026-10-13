@@ -42,7 +42,7 @@ export default function ProjectsSection() {
         'Qishloq uylarini qidirish va ijaraga olish platformasi.',
         'A platform for discovering and renting country houses with filtering, maps, and booking capabilities.'
       ),
-      tags: ['React', 'Tailwind CSS', 'Vite', 'Node.js'],
+      tags: ['React', 'Tailwind CSS', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'LiteSQL'],
       link: 'https://github.com/akmaljonmordayev/dachago.uz',
       role: getTranslation('Full-stack разработка', 'Full-stack ishlab chiqish', 'Full-stack development'),
       stage: 'dev',
@@ -61,7 +61,7 @@ export default function ProjectsSection() {
         'Ish beruvchilar va ishchilarni bog‘lovchi platforma.',
         'A platform connecting employers and workers with requests, profiles, and communication tools.'
       ),
-      tags: ['Next.js', 'Tailwind CSS', 'ExpressJS', 'MongoDB'],
+      tags: ['Next.js', 'Tailwind CSS', 'Express', 'Node.js', 'PostgreSQL', 'LiteSQL'],
       link: '',
       role: getTranslation('Системный дизайн', 'Tizim dizayni', 'System Design'),
       stage: 'planning',
