@@ -133,37 +133,37 @@ export const translations = {
   },
   uz: {
     nav: {
-      home: "Bosh sahifa",
+      home: "Boş sahifa",
       about: "Men haqimda",
-      skills: "Ko'nikmalar",
+      skills: "Könikmalar",
       projects: "Loyihalar",
       aiTools: "AI Vositalar",
       contact: "Aloqa"
     },
     logo: "AsadovDev.uz",
     hero: {
-      badge: "Loyihalar uchun ochiq",
+      badge: "Loyihalar uçun oçiq",
       title: "Foydali Raqamli",
       titleAccent: "Ilovalar",
       subtitle: "Salom, men Asadov Asadbekman",
-      description: "Men O'zbekistondan bo'lgan {age} yoshli full-stack dasturchiman, tezkor, toza va foydali veb-ilovalarni yaratish bilan shug'ullanaman.",
-      ctaProjects: "Loyihalarni ko'rish",
-      ctaContact: "Bog'lanish",
+      description: "Men Özbekistondan bölgan {age} yoşli full-stack dasturçiman, tezkor, toza va foydali veb-ilovalarni yaratiş bilan şuğullanaman.",
+      ctaProjects: "Loyihalarni köriş",
+      ctaContact: "Boğlaniş",
     },
     about: {
       title: "Men",
       titleAccent: "haqimda",
-      p1: "Men O'zbekistondan bo'lgan {age} yoshli full-stack dasturchiman, tezkor, toza va foydali veb-ilovalarni yaratish bilan shug'ullanaman.",
-      p2: "Frontenddagi asosiy stekim Next.js, React, Vue.js, Nuxt.js va TypeScript-dan iborat bo'lib, unumdorlik, kengayuvchan arxitektura va mukammal UI/UX-ga katta e'tibor qarataman. Backendda Node.js, Express, PostgreSQL va LiteSQL bilan ishlayman.",
-      p3: "Men loyihalarning nafaqat ishlashiga, balki ularning uzoq muddat xizmat qilishi, oson qo'llab-quvvatlanishi va foydalanish uchun qulay bo'lishiga katta ahamiyat beraman.",
-      p4: "Veb-dasturlashdan tashqari, Unity yordamida o'yinlar yaratishni o'rganaman, ish jarayonimni tezlashtirish uchun sun'iy intellekt vositalarini sinab ko'raman va mahsulot dizayni hamda raqamli tajribalar haqida ko'p o'ylayman.",
-      languages: "O'zbek, rus va ingliz tillarida gaplashaman - va barcha tillarda kod yozaman.",
-      motto: "Doimo yaratishda. Doimo izlanishda.",
+      p1: "Men Özbekistondan bölgan {age} yoşli full-stack dasturçiman, tezkor, toza va foydali veb-ilovalarni yaratiş bilan şuğullanaman.",
+      p2: "Frontenddagi asosiy stekim Next.js, React, Vue.js, Nuxt.js va TypeScript-dan iborat bölib, unumdorlik, kengayuvçan arxitektura va mukammal UI/UX-ga katta e'tibor qarataman. Backendda Node.js, Express, PostgreSQL va LiteSQL bilan işlayman.",
+      p3: "Men loyihalarning nafaqat işlaşiga, balki ularning uzoq muddat xizmat qilişi, oson qöllab-quvvatlanişi va foydalaniş uçun qulay bölişiga katta ahamiyat beraman.",
+      p4: "Veb-dasturlaşdan taşqari, Unity yordamida öyinlar yaratişni örganaman, iş jarayonimni tezlaştiriş uçun sun'iy intellekt vositalarini sinab köraman va mahsulot dizayni hamda raqamli tajribalar haqida köp öylayman.",
+      languages: "Özbek, rus va ingliz tillarida gaplaşaman - va barça tillarda kod yozaman.",
+      motto: "Doimo yaratişda. Doimo izlanişda.",
       focusTitle: "Hozirda e'tiborim:",
       focusItems: [
         "Full-stack veb-ilovalar (Next.js/React/Vue + Node.js/Express)",
-        "Ilova arxitekturasini va unumdorlikni optimallashtirish",
-        "G'oyalarni tayyor mahsulotga aylantirish"
+        "Ilova arxitekturasini va unumdorlikni optimallaştiriş",
+        "Ğoyalarni tayyor mahsulotga aylantiriş"
       ],
       stats: {
         frontend: "Frontend",
@@ -175,25 +175,25 @@ export const translations = {
       }
     },
     skills: {
-      title: "Ko'nikmalar &",
+      title: "Könikmalar &",
       titleAccent: "Texnologiyalar"
     },
     aiTools: {
       title: "AI",
       titleAccent: "Vositalar",
-      subtitle: "Ish jarayonimni tezlashtiradigan AI vositalari va yordamchilari to'plami."
+      subtitle: "Iş jarayonimni tezlaştiradigan AI vositalari va yordamçilari töplami."
     },
     projects: {
       title: "Tanlangan",
       titleAccent: "Loyihalar",
-      preview: "Ko'rish",
+      preview: "Köriş",
       demo: "Jonli ijro",
       github: "GitHub"
     },
     contact: {
-      title: "Bog'lanish uchun",
+      title: "Boğlaniş uçun",
       titleAccent: "Ijtimoiy tarmoqlar",
-      subtitle: "Hamkorlik qilish yoki shunchaki salomlashish uchun ushbu platformalar orqali bog'laning!"
+      subtitle: "Hamkorlik qiliş yoki şunçaki salomlaşiş uçun uşbu platformalar orqali boğlaning!"
     }
   }
 };

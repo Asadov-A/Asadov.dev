@@ -78,7 +78,7 @@ export default function SkillsSection() {
           {locale === 'ru'
             ? 'Набор инструментов и технологий, на которых я специализируюсь при создании приложений.'
             : locale === 'uz'
-            ? 'Ilovalar yaratishda foydalanadigan asosiy texnologiyalarim va asboblarim.'
+            ? 'Ilovalar yaratışda foydalanadigan asosiy texnologiyalarim va asboblarim.'
             : 'A curated collection of tools and technologies that I specialize in for engineering digital solutions.'}
         </p>
 

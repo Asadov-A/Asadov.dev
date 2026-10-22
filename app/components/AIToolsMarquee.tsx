@@ -169,7 +169,7 @@ const TOOLS: ToolInfo[] = [
     color: '#007ACC', 
     category: { en: 'IDE', ru: 'IDE', uz: 'IDE' }, 
     description: { en: 'Visual Studio Code — my primary code editor with extensive extensions ecosystem.', ru: 'Visual Studio Code — мой основной редактор кода с обширной экосистемой расширений.', uz: 'Visual Studio Code — kengaytirilgan plaginlar ekotizimiga ega asosiy kod muharririm.' }, 
-    useCase: { en: 'Main development environment for all projects.', ru: 'Основная среда разработки для всех проектов.', uz: 'Barcha loyihalar uchun asosiy ishlab chiqish muhiti.' } 
+    useCase: { en: 'Main development environment for all projects.', ru: 'Основная среда разработки для всех проектов.', uz: 'Barça loyihalar uçun asosiy işlab çiqiş muhiti.' } 
   },
   { 
     id: 'cursor', 
@@ -177,34 +177,34 @@ const TOOLS: ToolInfo[] = [
     customIcon: CursorIcon, 
     color: '#EDECEC', 
     category: { en: 'AI IDE', ru: 'AI IDE', uz: 'AI IDE' }, 
-    description: { en: 'AI-first code editor with built-in chat and code generation features.', ru: 'AI-редактор кода со встроенным чатом и генерацией кода.', uz: "O'rnatilgan chat va kod generatsiyasi bilan AI-kod muharriri." }, 
-    useCase: { en: 'AI-powered coding sessions and rapid prototyping.', ru: 'AI-ускоренное программирование и быстрый прототипинг.', uz: 'AI yordamida kod yozish va tez prototiplash.' } 
+    description: { en: 'AI-first code editor with built-in chat and code generation features.', ru: 'AI-редактор кода со встроенным чатом и генерацией кода.', uz: "Örnatilgan çat va kod generatsiyasi bilan AI-kod muharriri." }, 
+    useCase: { en: 'AI-powered coding sessions and rapid prototyping.', ru: 'AI-ускоренное программирование и быстрый прототипинг.', uz: 'AI yordamida kod yoziş va tez prototiplaş.' } 
   },
   { 
     id: 'claude', 
     name: 'Claude', 
     icon: SiClaude, 
     color: '#D97757', 
-    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamchi' }, 
-    description: { en: "Anthropic's Claude — powerful AI assistant for complex reasoning and coding.", ru: 'Claude от Anthropic — мощный AI-ассистент для сложных задач и кодинга.', uz: "Anthropic'ning Claude — murakkab masalalarni yechish va kod yozish uchun kuchli AI yordamchi." }, 
-    useCase: { en: 'Architecture planning, code review, and complex problem solving.', ru: 'Планирование архитектуры, ревью кода, решение сложных задач.', uz: "Arxitektura rejalash, kod ko'rib chiqish, murakkab muammolarni hal qilish." } 
+    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamçi' }, 
+    description: { en: "Anthropic's Claude — powerful AI assistant for complex reasoning and coding.", ru: 'Claude от Anthropic — мощный AI-ассистент для сложных задач и кодинга.', uz: "Anthropic'ning Claude — murakkab masalalarni yeçiş va kod yoziş uçun kuçli AI yordamçi." }, 
+    useCase: { en: 'Architecture planning, code review, and complex problem solving.', ru: 'Планирование архитектуры, ревью кода, решение сложных задач.', uz: "Arxitektura rejalaş, kod körib çiqiş, murakkab muammolarni hal qiliş." } 
   },
   { 
     id: 'chatgpt', 
     name: 'ChatGPT', 
     icon: SiOpenai, 
     color: '#10A37F', 
-    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamchi' }, 
-    description: { en: "OpenAI's ChatGPT — versatile AI for coding, debugging, and brainstorming.", ru: 'ChatGPT от OpenAI — универсальный AI для кодинга, отладки и идей.', uz: "OpenAI'ning ChatGPT — kod yozish, tuzatish va g'oyalar uchun universal AI." }, 
-    useCase: { en: 'Quick code snippets, debugging, and general problem solving.', ru: 'Быстрые сниппеты, отладка, решение общих задач.', uz: 'Tez kod parchalari, xatolarni tuzatish, umumiy masalalarni yechish.' } 
+    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamçi' }, 
+    description: { en: "OpenAI's ChatGPT — versatile AI for coding, debugging, and brainstorming.", ru: 'ChatGPT от OpenAI — универсальный AI для кодинга, отладки и идей.', uz: "OpenAI'ning ChatGPT — kod yoziş, tuzatiş va ğoyalar uçun universal AI." }, 
+    useCase: { en: 'Quick code snippets, debugging, and general problem solving.', ru: 'Быстрые сниппеты, отладка, решение общих задач.', uz: 'Tez kod parçalari, xatolarni tuzatiş, umumiy masalalarni yeçiş.' } 
   },
   { 
     id: 'gemini', 
     name: 'Gemini', 
     icon: SiGooglegemini, 
     color: '#4285F4', 
-    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamchi' }, 
-    description: { en: "Google's Gemini AI — multimodal assistant for code, vision, and more.", ru: 'Google Gemini — мультимодальный ассистент для кода, изображений и не только.', uz: "Google'ning Gemini — kod, tasvir va boshqalar uchun multimodal yordamchi." }, 
+    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamçi' }, 
+    description: { en: "Google's Gemini AI — multimodal assistant for code, vision, and more.", ru: 'Google Gemini — мультимодальный ассистент для кода, изображений и не только.', uz: "Google'ning Gemini — kod, tasvir va boşqalar uçun multimodal yordamçi." }, 
     useCase: { en: 'Multimodal tasks, code generation, and integration with Google services.', ru: 'Мультимодальные задачи, генерация кода, интеграция с Google.', uz: 'Multimodal vazifalar, kod generatsiyasi, Google xizmatlari bilan integratsiya.' } 
   },
   { 
@@ -212,9 +212,9 @@ const TOOLS: ToolInfo[] = [
     name: 'Copilot', 
     icon: SiGithubcopilot, 
     color: '#58A6FF', 
-    category: { en: 'AI Coding', ru: 'AI-кодинг', uz: 'AI kodlash' }, 
-    description: { en: 'AI pair programmer that suggests code and functions in real-time.', ru: 'AI-напарник, предлагающий код и функции в реальном времени.', uz: "Real vaqtda kod va funksiyalarni taklif qiluvchi AI-juft dasturchi." }, 
-    useCase: { en: 'Real-time code completion, function generation, and boilerplate automation.', ru: 'Автодополнение кода, генерация функций, автоматизация шаблонов.', uz: "Real vaqtda kod to'ldirish, funksiya generatsiyasi, shablonlarni avtomatlashtirish." } 
+    category: { en: 'AI Coding', ru: 'AI-кодинг', uz: 'AI kodlaş' }, 
+    description: { en: 'AI pair programmer that suggests code and functions in real-time.', ru: 'AI-напарник, предлагающий код и функции в реальном времени.', uz: "Real vaqtda kod va funksiyalarni taklif qiluvçi AI-juft dasturçi." }, 
+    useCase: { en: 'Real-time code completion, function generation, and boilerplate automation.', ru: 'Автодополнение кода, генерация функций, автоматизация шаблонов.', uz: "Real vaqtda kod töldiriş, funksiya generatsiyasi, şablonlarni avtomatlaştiriş." } 
   },
   { 
     id: 'webstorm', 
@@ -222,8 +222,8 @@ const TOOLS: ToolInfo[] = [
     icon: SiWebstorm, 
     color: '#07C3F2', 
     category: { en: 'IDE', ru: 'IDE', uz: 'IDE' }, 
-    description: { en: 'JetBrains WebStorm — powerful IDE for JavaScript/TypeScript development.', ru: 'WebStorm от JetBrains — мощная IDE для JavaScript/TypeScript разработки.', uz: 'JetBrains WebStorm — JavaScript/TypeScript dasturlash uchun kuchli IDE.' }, 
-    useCase: { en: 'Advanced refactoring, debugging, and large-scale project management.', ru: 'Продвинутый рефакторинг, отладка, управление большими проектами.', uz: 'Kengaytirilgan refaktoring, tuzatish, katta loyihalarni boshqarish.' } 
+    description: { en: 'JetBrains WebStorm — powerful IDE for JavaScript/TypeScript development.', ru: 'WebStorm от JetBrains — мощная IDE для JavaScript/TypeScript разработки.', uz: 'JetBrains WebStorm — JavaScript/TypeScript dasturlaş uçun kuçli IDE.' }, 
+    useCase: { en: 'Advanced refactoring, debugging, and large-scale project management.', ru: 'Продвинутый рефакторинг, отладка, управление большими проектами.', uz: 'Kengaytirilgan refaktoring, tuzatiş, katta loyihalarni boşqariş.' } 
   },
   { 
     id: 'perplexity', 
@@ -231,8 +231,8 @@ const TOOLS: ToolInfo[] = [
     icon: SiPerplexity, 
     color: '#1E90FF', 
     category: { en: 'AI Search', ru: 'AI-поиск', uz: 'AI qidiruv' }, 
-    description: { en: 'AI-powered search engine with real-time answers and source citations.', ru: 'AI-поисковик с ответами в реальном времени и источниками.', uz: "Real vaqtda javoblar va manba ko'rsatmalari bilan AI-qidiruv tizimi." }, 
-    useCase: { en: 'Technical research, documentation lookup, and learning new technologies.', ru: 'Технические исследования, поиск документации, изучение новых технологий.', uz: "Texnik tadqiqotlar, hujjatlarni qidirish, yangi texnologiyalarni o'rganish." } 
+    description: { en: 'AI-powered search engine with real-time answers and source citations.', ru: 'AI-поисковик с ответами в реальном времени и источниками.', uz: "Real vaqtda javoblar va manba körsatmalari bilan AI-qidiruv tizimi." }, 
+    useCase: { en: 'Technical research, documentation lookup, and learning new technologies.', ru: 'Технические исследования, поиск документации, изучение новых технологий.', uz: "Texnik tadqiqotlar, hujjatlarni qidiriş, yangi texnologiyalarni örganiş." } 
   },
   { 
     id: 'obsidian', 
@@ -240,8 +240,8 @@ const TOOLS: ToolInfo[] = [
     icon: SiObsidian, 
     color: '#7C3AED', 
     category: { en: 'Knowledge Base', ru: 'База знаний', uz: 'Bilimlar bazasi' }, 
-    description: { en: 'Knowledge base and note-taking app with graph view and markdown support.', ru: 'База знаний и приложение для заметок с граф-связями и Markdown.', uz: "Graf ko'rinishi va Markdown bilan bilimlar bazasi va eslatma ilovasi." }, 
-    useCase: { en: 'Personal knowledge management, documentation, and project planning.', ru: 'Управление знаниями, документация, планирование проектов.', uz: 'Shaxsiy bilimlarni boshqarish, hujjatlashtirish, loyiha rejalash.' } 
+    description: { en: 'Knowledge base and note-taking app with graph view and markdown support.', ru: 'База знаний и приложение для заметок с граф-связями и Markdown.', uz: "Graf körinişi va Markdown bilan bilimlar bazasi va eslatma ilovasi." }, 
+    useCase: { en: 'Personal knowledge management, documentation, and project planning.', ru: 'Управление знаниями, документация, планирование проектов.', uz: 'Şaxsiy bilimlarni boşqariş, hujjatlaştiriş, loyiha rejalaş.' } 
   },
   { 
     id: 'devin', 
@@ -249,8 +249,8 @@ const TOOLS: ToolInfo[] = [
     customIcon: DevinIcon, 
     color: '#FF6B35', 
     category: { en: 'AI Engineer', ru: 'AI-инженер', uz: 'AI muhandis' }, 
-    description: { en: 'Autonomous AI software engineer that can plan, code, and deploy projects.', ru: 'Автономный AI-инженер, который может планировать, писать код и деплоить.', uz: "Loyihalarni rejalashtirish, kod yozish va joylashtirishga qodir avtonom AI muhandis." }, 
-    useCase: { en: 'Automated development tasks, bug fixes, and feature implementation.', ru: 'Автоматизированные задачи разработки, исправление багов, внедрение фич.', uz: "Avtomatlashtirilgan ishlab chiqish vazifalari, xatolarni tuzatish, funksiyalar qo'shish." } 
+    description: { en: 'Autonomous AI software engineer that can plan, code, and deploy projects.', ru: 'Автономный AI-инженер, который может планировать, писать код и деплоить.', uz: "Loyihalarni rejalaştiriş, kod yoziş va joylaştirişga qodir avtonom AI muhandis." }, 
+    useCase: { en: 'Automated development tasks, bug fixes, and feature implementation.', ru: 'Автоматизированные задачи разработки, исправление багов, внедрение фич.', uz: "Avtomatlaştirilgan işlab çiqiş vazifalari, xatolarni tuzatiş, funksiyalar qöşiş." } 
   },
   { 
     id: 'antigravity', 
@@ -258,8 +258,8 @@ const TOOLS: ToolInfo[] = [
     customIcon: AntigravityIcon, 
     color: '#4285F4', 
     category: { en: 'AI Agent/CLI', ru: 'AI-агент/CLI', uz: 'AI agent/CLI' }, 
-    description: { en: 'AI-powered development agent and CLI tool that automates complex workflows.', ru: 'AI-агент и CLI-инструмент для автоматизации сложных рабочих процессов.', uz: "Murakkab ish jarayonlarini avtomatlashtiradigan AI-agent va CLI vositasi." }, 
-    useCase: { en: 'Automated terminal commands, project scaffolding, and CI/CD tasks.', ru: 'Автоматизация команд терминала, создание проектов, задачи CI/CD.', uz: 'Terminal buyruqlarini avtomatlashtirish, loyiha yaratish, CI/CD vazifalari.' } 
+    description: { en: 'AI-powered development agent and CLI tool that automates complex workflows.', ru: 'AI-агент и CLI-инструмент для автоматизации сложных рабочих процессов.', uz: "Murakkab iş jarayonlarini avtomatlaştiradigan AI-agent va CLI vositasi." }, 
+    useCase: { en: 'Automated terminal commands, project scaffolding, and CI/CD tasks.', ru: 'Автоматизация команд терминала, создание проектов, задачи CI/CD.', uz: 'Terminal buyruqlarini avtomatlaştiriş, loyiha yaratiş, CI/CD vazifalari.' } 
   },
   { 
     id: 'cline', 
@@ -267,43 +267,43 @@ const TOOLS: ToolInfo[] = [
     customIcon: ClineIcon, 
     color: '#FF6B6B', 
     category: { en: 'AI Coding Agent', ru: 'AI-агент кода', uz: 'AI kod agenti' }, 
-    description: { en: 'AI coding agent for VS Code that can autonomously plan and implement features.', ru: 'AI-агент для VS Code, который автономно планирует и реализует фичи.', uz: "VS Code uchun AI kod agenti — mustaqil rejalashtiradi va funksiyalarni amalga oshiradi." }, 
-    useCase: { en: 'Autonomous feature development, refactoring, and code generation in VS Code.', ru: 'Автономная разработка, рефакторинг, генерация кода в VS Code.', uz: "VS Code'da mustaqil funksiya ishlab chiqish, refaktoring, kod generatsiyasi." } 
+    description: { en: 'AI coding agent for VS Code that can autonomously plan and implement features.', ru: 'AI-агент для VS Code, который автономно планирует и реализует фичи.', uz: "VS Code uçun AI kod agenti — mustaqil rejalaştiradi va funksiyalarni amalga oşiradi." }, 
+    useCase: { en: 'Autonomous feature development, refactoring, and code generation in VS Code.', ru: 'Автономная разработка, рефакторинг, генерация кода в VS Code.', uz: "VS Code'da mustaqil funksiya işlab çiqiş, refaktoring, kod generatsiyasi." } 
   },
   { 
     id: 'grok', 
     name: 'Grok', 
     customIcon: GrokIcon, 
     color: '#1DA1F2', 
-    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamchi' }, 
-    description: { en: "xAI's Grok — conversational AI with real-time knowledge and wit.", ru: 'Grok от xAI — разговорный AI с актуальными знаниями и остроумием.', uz: "xAI'ning Grok — real vaqtli bilim va zukkolik bilan suhbatlashuvchi AI." }, 
-    useCase: { en: 'Technical discussions, brainstorming, and staying updated with tech trends.', ru: 'Технические обсуждения, брейншторминг, отслеживание трендов.', uz: "Texnik muhokamalar, g'oyalar, texnologik tendensiyalarni kuzatish." } 
+    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamçi' }, 
+    description: { en: "xAI's Grok — conversational AI with real-time knowledge and wit.", ru: 'Grok от xAI — разговорный AI с актуальными знаниями и остроумием.', uz: "xAI'ning Grok — real vaqtli bilim va zukkolik bilan suhbatlaşuvçi AI." }, 
+    useCase: { en: 'Technical discussions, brainstorming, and staying updated with tech trends.', ru: 'Технические обсуждения, брейншторминг, отслеживание трендов.', uz: "Texnik muhokamalar, ğoyalar, texnologik tendensiyalarni kuzatiş." } 
   },
   { 
     id: 'qwen', 
     name: 'Qwen', 
     customIcon: QwenIcon, 
     color: '#6C5CE7', 
-    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamchi' }, 
-    description: { en: "Alibaba's Qwen — strong multilingual AI with coding capabilities.", ru: 'Qwen от Alibaba — мощный многоязычный AI с возможностями кодинга.', uz: "Alibaba'ning Qwen — kodlash qobiliyatiga ega kuchli ko'p tilli AI." }, 
-    useCase: { en: 'Multilingual coding tasks, documentation, and API integration.', ru: 'Многоязычные задачи кодинга, документация, интеграция API.', uz: "Ko'p tilli kodlash vazifalari, hujjatlashtirish, API integratsiyasi." } 
+    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamçi' }, 
+    description: { en: "Alibaba's Qwen — strong multilingual AI with coding capabilities.", ru: 'Qwen от Alibaba — мощный многоязычный AI с возможностями кодинга.', uz: "Alibaba'ning Qwen — kodlaş qobiliyatiga ega kuçli köp tilli AI." }, 
+    useCase: { en: 'Multilingual coding tasks, documentation, and API integration.', ru: 'Многоязычные задачи кодинга, документация, интеграция API.', uz: "Köp tilli kodlaş vazifalari, hujjatlaştiriş, API integratsiyasi." } 
   },
   { 
     id: 'kimi', 
     name: 'Kimi', 
     customIcon: KimiIcon, 
     color: '#FF6B9D', 
-    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamchi' }, 
-    description: { en: "Moonshot AI's Kimi — long-context AI assistant for deep research.", ru: 'Kimi от Moonshot AI — AI-ассистент с длинным контекстом для глубоких исследований.', uz: "Moonshot AI'ning Kimi — chuqur tadqiqotlar uchun uzun kontekstli AI yordamchi." }, 
-    useCase: { en: 'Long-form document analysis, research, and code exploration.', ru: 'Анализ длинных документов, исследования, изучение кода.', uz: "Uzun hujjatlarni tahlil qilish, tadqiqotlar, kodni o'rganish." } 
+    category: { en: 'AI Assistant', ru: 'AI-ассистент', uz: 'AI yordamçi' }, 
+    description: { en: "Moonshot AI's Kimi — long-context AI assistant for deep research.", ru: 'Kimi от Moonshot AI — AI-ассистент с длинным контекстом для глубоких исследований.', uz: "Moonshot AI'ning Kimi — çuqur tadqiqotlar uçun uzun kontekstli AI yordamçi." }, 
+    useCase: { en: 'Long-form document analysis, research, and code exploration.', ru: 'Анализ длинных документов, исследования, изучение кода.', uz: "Uzun hujjatlarni tahlil qiliş, tadqiqotlar, kodni örganiş." } 
   },
   { 
     id: 'codex', 
     name: 'Codex', 
     customIcon: CodexIcon, 
     color: '#EDECEC', 
-    category: { en: 'AI Coding', ru: 'AI-кодинг', uz: 'AI kodlash' }, 
-    description: { en: 'OpenAI Codex — AI system that translates natural language into code.', ru: 'OpenAI Codex — AI, переводящий естественный язык в код.', uz: 'OpenAI Codex — tabiiy tilni kodga tarjima qiluvchi AI tizimi.' }, 
+    category: { en: 'AI Coding', ru: 'AI-кодинг', uz: 'AI kodlaş' }, 
+    description: { en: 'OpenAI Codex — AI system that translates natural language into code.', ru: 'OpenAI Codex — AI, переводящий естественный язык в код.', uz: 'OpenAI Codex — tabiiy tilni kodga tarjima qiluvçi AI tizimi.' }, 
     useCase: { en: 'Natural language to code translation, API integration, and scripting.', ru: 'Перевод естественного языка в код, интеграция API, скриптинг.', uz: 'Tabiiy tildan kodga tarjima, API integratsiyasi, skriptlar.' } 
   },
   {
@@ -312,8 +312,8 @@ const TOOLS: ToolInfo[] = [
     customIcon: KiroIcon,
     color: '#993FF5',
     category: { en: 'AI IDE', ru: 'AI IDE', uz: 'AI IDE' },
-    description: { en: 'Spec-driven AI IDE for turning product ideas into structured software.', ru: 'AI IDE с подходом spec-driven для превращения идей в структурированные продукты.', uz: 'Mahsulot g\'oyalarini tartibli dasturiy ta\'minotga aylantiruvchi spec-driven AI IDE.' },
-    useCase: { en: 'Planning features, writing specifications, and building software with an AI pair programmer.', ru: 'Планирование функций, написание спецификаций и разработка вместе с AI-напарником.', uz: 'Funksiyalarni rejalash, spetsifikatsiyalar yozish va AI hamkor bilan dastur yaratish.' }
+    description: { en: 'Spec-driven AI IDE for turning product ideas into structured software.', ru: 'AI IDE с подходом spec-driven для превращения идей в структурированные продукты.', uz: 'Mahsulot g\'oyalarini tartibli dasturiy ta\'minotga aylantiruvçi spec-driven AI IDE.' },
+    useCase: { en: 'Planning features, writing specifications, and building software with an AI pair programmer.', ru: 'Планирование функций, написание спецификаций и разработка вместе с AI-напарником.', uz: 'Funksiyalarni rejalaş, spetsifikatsiyalar yoziş va AI hamkor bilan dastur yaratiş.' }
   },
   {
     id: 'opencode',
@@ -321,8 +321,8 @@ const TOOLS: ToolInfo[] = [
     customIcon: OpenCodeIcon,
     color: '#F5F5F5',
     category: { en: 'AI Coding Agent', ru: 'AI-агент кода', uz: 'AI kod agenti' },
-    description: { en: 'Open-source AI coding agent for working with code directly from the terminal.', ru: 'Открытый AI-агент для работы с кодом прямо из терминала.', uz: 'Terminaldan to\'g\'ridan-to\'g\'ri kod bilan ishlash uchun ochiq manbali AI agent.' },
-    useCase: { en: 'Terminal-first coding, codebase exploration, and implementation workflows.', ru: 'Терминальная разработка, изучение кодовой базы и реализация задач.', uz: 'Terminalda kodlash, kod bazasini o\'rganish va vazifalarni amalga oshirish.' }
+    description: { en: 'Open-source AI coding agent for working with code directly from the terminal.', ru: 'Открытый AI-агент для работы с кодом прямо из терминала.', uz: 'Terminaldan to\'g\'ridan-to\'g\'ri kod bilan işlaş uçun oçiq manbali AI agent.' },
+    useCase: { en: 'Terminal-first coding, codebase exploration, and implementation workflows.', ru: 'Терминальная разработка, изучение кодовой базы и реализация задач.', uz: 'Terminalda kodlaş, kod bazasini o\'rganiş va vazifalarni amalga oşiriş.' }
   },
   {
     id: 'trae',
@@ -330,17 +330,17 @@ const TOOLS: ToolInfo[] = [
     customIcon: TraeIcon,
     color: '#7C5CFC',
     category: { en: 'AI IDE', ru: 'AI IDE', uz: 'AI IDE' },
-    description: { en: 'AI-native IDE that combines chat, code generation, and agentic workflows.', ru: 'AI-ориентированная IDE с чатом, генерацией кода и агентными сценариями.', uz: 'Chat, kod generatsiyasi va agent ish jarayonlarini birlashtirgan AI IDE.' },
-    useCase: { en: 'Rapid prototyping, collaborative coding, and multi-step development tasks.', ru: 'Быстрый прототипинг, совместное программирование и многошаговые задачи.', uz: 'Tez prototiplash, hamkorlikda kodlash va ko\'p bosqichli ishlab chiqish.' }
+    description: { en: 'AI-native IDE that combines chat, code generation, and agentic workflows.', ru: 'AI-ориентированная IDE с чатом, генерацией кода и агентными сценариями.', uz: 'Çat, kod generatsiyasi va agent iş jarayonlarini birlaştirgan AI IDE.' },
+    useCase: { en: 'Rapid prototyping, collaborative coding, and multi-step development tasks.', ru: 'Быстрый прототипинг, совместное программирование и многошаговые задачи.', uz: 'Tez prototiplaş, hamkorlikda kodlaş va ko\'p bosqiçli işlab çiqiş.' }
   },
   {
     id: 'tesseract-ai',
     name: 'Tesseract AI',
     customIcon: TesseractIcon,
     color: '#00D2FF',
-    category: { en: 'Personal AI Hub', ru: 'Личный AI-хаб', uz: 'Shaxsiy AI xab' },
-    description: { en: 'My personal AI hub for bringing tools, models, and experiments into one place.', ru: 'Мой личный AI-хаб, объединяющий инструменты, модели и эксперименты в одном месте.', uz: 'Vositalar, modellar va tajribalarni bir joyga jamlaydigan shaxsiy AI xabim.' },
-    useCase: { en: 'Central workspace for exploring AI tools and shaping my development workflow.', ru: 'Центральное пространство для экспериментов с AI-инструментами и настройки рабочего процесса.', uz: 'AI vositalarini sinash va ish jarayonimni shakllantirish uchun markaziy makon.' }
+    category: { en: 'Personal AI Hub', ru: 'Личный AI-хаб', uz: 'Şaxsiy AI xab' },
+    description: { en: 'My personal AI hub for bringing tools, models, and experiments into one place.', ru: 'Мой личный AI-хаб, объединяющий инструменты, модели и эксперименты в одном месте.', uz: 'Vositalar, modellar va tajribalarni bir joyga jamlaydigan şaxsiy AI xabim.' },
+    useCase: { en: 'Central workspace for exploring AI tools and shaping my development workflow.', ru: 'Центральное пространство для экспериментов с AI-инструментами и настройки рабочего процесса.', uz: 'AI vositalarini sinaş va iş jarayonimni şakllantiriş uçun markaziy makon.' }
   },
 ];
 
@@ -566,7 +566,7 @@ export default function AIToolsMarquee() {
             <p className="text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>{getLocaleText(selectedTool.description)}</p>
             <div className="p-3 rounded-2xl" style={{ backgroundColor: `${selectedTool.color}10`, border: `1px solid ${selectedTool.color}20` }}>
               <p className="text-xs font-semibold mb-1" style={{ color: selectedTool.color }}>
-                {locale === 'ru' ? 'Где использую:' : locale === 'uz' ? 'Qayerda ishlataman:' : 'Where I use it:'}
+                {locale === 'ru' ? 'Где использую:' : locale === 'uz' ? 'Qayerda işlataman:' : 'Where I use it:'}
               </p>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{getLocaleText(selectedTool.useCase)}</p>
             </div>

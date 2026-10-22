@@ -8,7 +8,7 @@ import { Locale } from '../../i18n/translations';
 const LANGS = [
   { code: 'en', label: 'English', countryCode: 'gb' },
   { code: 'ru', label: 'Русский', countryCode: 'ru' },
-  { code: 'uz', label: "O'zbekcha", countryCode: 'uz' },
+  { code: 'uz', label: 'Özbekcha', countryCode: 'uz' },
 ] as const;
 
 function FlagImg({ countryCode, size = 24 }: { countryCode: string; size?: number }) {

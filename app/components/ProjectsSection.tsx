@@ -7,12 +7,14 @@ import { useTranslationStore } from '../../i18n/store';
 import Dachago from '../../public/images/dachago.png';
 import Cortex from '../../public/images/cortex.png';
 import Ishchi24 from '../../public/images/ishchi24.png';
+import Formo from '../../public/images/formo.png';
 
-type Stage = 'dev' | 'planning' | 'idea';
+type Stage = 'dev' | 'planning' | 'idea' | 'cancelled';
 
 interface Project {
   title: string;
   logo: StaticImageData;
+  fit?: string;
   gradient: string;
   description: string;
   tags: string[];
@@ -34,22 +36,23 @@ export default function ProjectsSection() {
 
   const PROJECTS: Project[] = [
     {
-      title: 'DachaGO',
-      logo: Dachago,
-      gradient: 'linear-gradient(135deg, #00d2ff, #6c5ce7)',
+      title: 'Formo',
+      logo: Formo,
+      fit: 'object-contain p-3',
+      gradient: 'linear-gradient(135deg, #101010, #2b2b2b)',
       description: getTranslation(
-        'Платформа для поиска и аренды загородной недвижимости с фильтрацией, картой и системой бронирования.',
-        'Qishloq uylarini qidirish va ijaraga olish platformasi.',
-        'A platform for discovering and renting country houses with filtering, maps, and booking capabilities.'
+        'Платформа индивидуального пошива: заказы, швейные цеха и мобильное приложение.',
+        'Individual tikuv platformasi: buyurtmalar, tikuv sexlari va mobil ilova.',
+        'A custom tailoring platform MVP: orders, sewing factories, and a mobile app.'
       ),
-      tags: ['React', 'Tailwind CSS', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'LiteSQL'],
-      link: 'https://github.com/akmaljonmordayev/dachago.uz',
-      role: getTranslation('Full-stack разработка', 'Full-stack ishlab chiqish', 'Full-stack development'),
-      stage: 'dev',
+      tags: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Expo'],
+      link: 'https://github.com/akmaljonmordayev/Formo',
+      role: getTranslation('Full-stack разработка', 'Full-stack işlab çiqiş', 'Full-stack development'),
+      stage: 'planning',
       features: getTranslation(
-        'Фильтрация · Карты · Бронирование',
-        'Filtr · Xarita · Bron qilish',
-        'Filtering · Maps · Booking'
+        'Заказы · Ателье · Мобильное приложение',
+        'Buyurtmalar · Sexlar · Mobil ilova',
+        'Orders · Workshops · Mobile App'
       )
     },
     {
@@ -58,17 +61,36 @@ export default function ProjectsSection() {
       gradient: 'linear-gradient(135deg, #f093fb, #f5576c)',
       description: getTranslation(
         'Платформа для соединения работодателей и работников с системой заявок и профилей.',
-        'Ish beruvchilar va ishchilarni bog‘lovchi platforma.',
+        'Iş beruvçilar va işçilarni boğlovçi platforma.',
         'A platform connecting employers and workers with requests, profiles, and communication tools.'
       ),
       tags: ['Next.js', 'Tailwind CSS', 'Express', 'Node.js', 'PostgreSQL', 'LiteSQL'],
       link: '',
       role: getTranslation('Системный дизайн', 'Tizim dizayni', 'System Design'),
-      stage: 'planning',
+      stage: 'dev',
       features: getTranslation(
         'Профили · Заявки · Чат',
-        'Profil · So‘rovlar · Chat',
+        'Profil · Sörovlar · Çat',
         'Profiles · Requests · Chat'
+      )
+    },
+    {
+      title: 'DachaGO',
+      logo: Dachago,
+      gradient: 'linear-gradient(135deg, #00d2ff, #6c5ce7)',
+      description: getTranslation(
+        'Платформа для поиска и аренды загородной недвижимости с фильтрацией, картой и системой бронирования.',
+        'Qişloq uylarini qidiriş va ijaraga olish platformasi.',
+        'A platform for discovering and renting country houses with filtering, maps, and booking capabilities.'
+      ),
+      tags: ['React', 'Tailwind CSS', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'LiteSQL'],
+      link: 'https://github.com/akmaljonmordayev/dachago.uz',
+      role: getTranslation('Full-stack разработка', 'Full-stack işlab çiqiş', 'Full-stack development'),
+      stage: 'cancelled',
+      features: getTranslation(
+        'Фильтрация · Карты · Бронирование',
+        'Filtr · Xarita · Bron qiliş',
+        'Filtering · Maps · Booking'
       )
     },
     {
@@ -77,12 +99,12 @@ export default function ProjectsSection() {
       gradient: 'linear-gradient(135deg, #a855f7, #6c5ce7)',
       description: getTranslation(
         'Психологическая хоррор-игра с нелинейным повествованием.',
-        'Nolinear syujetga ega psixologik horror o‘yin.',
+        'Nolinear syujetga ega psixologik horror öyin.',
         'A psychological horror game featuring nonlinear storytelling and AI-driven mechanics.'
       ),
       tags: ['Unity', 'C#', 'Game AI'],
       link: '',
-      role: getTranslation('Гейм-дизайн', 'O‘yin dizayni', 'Game Design'),
+      role: getTranslation('Гейм-дизайн', 'Öyin dizayni', 'Game Design'),
       stage: 'idea',
       features: getTranslation(
         'Нелинейный сюжет · ИИ · Хоррор',
@@ -97,19 +119,24 @@ export default function ProjectsSection() {
       case 'dev': return '#3b82f6';
       case 'planning': return '#f59e0b';
       case 'idea': return '#a855f7';
+      case 'cancelled': return '#9ca3af';
       default: return '#6b7280';
     }
   };
 
   const getStatusText = (stage: Stage) => {
-    if (stage === 'dev') return getTranslation('В разработке', 'Ishlab chiqilmoqda', 'In Development');
-    if (stage === 'planning') return getTranslation('Планирование', 'Rejalashtirilmoqda', 'Planning');
-    return getTranslation('Идея', 'G‘oya', 'Idea');
+    switch (stage) {
+      case 'dev': return getTranslation('В разработке', 'Işlab çiqilmoqda', 'In Development');
+      case 'planning': return getTranslation('Планирование', 'Rejalaştırilmoqda', 'Planning');
+      case 'cancelled': return getTranslation('Отменен', 'Bekor qilingan', 'Cancelled');
+      default: return getTranslation('Идея', 'Ğoya', 'Idea');
+    }
   };
 
   const getStageIcon = (stage: Stage) => {
     if (stage === 'dev') return '◉';
     if (stage === 'planning') return '◐';
+    if (stage === 'cancelled') return '✕';
     return '◯';
   };
 
@@ -149,13 +176,12 @@ export default function ProjectsSection() {
           {locale === 'ru'
             ? 'Проекты, над которыми я работаю — от идеи до релиза.'
             : locale === 'uz'
-            ? 'Ustida ishlayotgan loyihalarim — g\'oyadan relizgacha.'
+            ? 'Ustida işlayotgan loyihalarim — ğoyadan relizgacha.'
             : 'Projects I\'m working on — from idea to release.'}
         </motion.p>
 
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mt-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-12">
           {PROJECTS.map((proj, idx) => {
-            const isDimmed = proj.stage !== 'dev';
             const stageColor = getStageColor(proj.stage);
             return (
               <motion.div
@@ -167,7 +193,7 @@ export default function ProjectsSection() {
                 whileHover={{ y: -6 }}
                 className="project-card-enhanced group"
                 style={{
-                  opacity: isDimmed ? 0.85 : 1,
+                  opacity: proj.stage === 'cancelled' ? 0.7 : proj.stage !== 'dev' ? 0.85 : 1,
                 }}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
@@ -177,16 +203,15 @@ export default function ProjectsSection() {
                   style={{ background: proj.gradient, position: 'relative', overflow: 'hidden' }}
                 >
                   <div
-                    className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110"
+                    className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
                     style={{ position: 'relative', width: '100%', height: '100%' }}
                   >
                     <Image
                       src={proj.logo}
                       alt={`${proj.title} logo`}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                      priority={false}
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className={proj.fit ?? 'object-cover'}
                     />
                   </div>
 
