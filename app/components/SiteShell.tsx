@@ -60,18 +60,19 @@ export default function SiteShell() {
   }, []);
 
   // The mark appears, the view swaps behind it, then it fades out over the new page.
+  // Each phase owns its own timer so swapping phases does not cancel the fade-out.
   useEffect(() => {
-    if (!transition || transition.phase !== 'in') return;
-    const target = transition.to;
-    const swap = window.setTimeout(() => {
-      applyView(target);
-      setTransition((current) => (current ? { ...current, phase: 'out' } : current));
-    }, REVEAL_MS);
-    const end = window.setTimeout(() => setTransition(null), REVEAL_MS + FADE_MS + 40);
-    return () => {
-      window.clearTimeout(swap);
-      window.clearTimeout(end);
-    };
+    if (!transition) return;
+    if (transition.phase === 'in') {
+      const target = transition.to;
+      const swap = window.setTimeout(() => {
+        applyView(target);
+        setTransition((current) => (current ? { ...current, phase: 'out' } : current));
+      }, REVEAL_MS);
+      return () => window.clearTimeout(swap);
+    }
+    const end = window.setTimeout(() => setTransition(null), FADE_MS + 40);
+    return () => window.clearTimeout(end);
   }, [transition, applyView]);
 
   return (

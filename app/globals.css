@@ -697,7 +697,7 @@ svg {
 .portrait-tag {
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 10px;
   padding: 10px 2px 2px;
   font-family: var(--font-label-stack);
@@ -706,6 +706,10 @@ svg {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--dim);
+}
+.portrait-name {
+  color: var(--snow);
+  letter-spacing: 0.08em;
 }
 .portrait-tag strong {
   font-weight: 400;
