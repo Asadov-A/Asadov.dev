@@ -254,11 +254,41 @@ describe('Content sections', () => {
 
   it('launches a contact channel with an expanding icon', () => {
     const contact = read('app/components/ContactSection.tsx');
-    expect(contact).toContain('launch-mark');
-    expect(contact).toContain('createPortal');
+    const overlay = read('app/components/LaunchOverlay.tsx');
+    expect(contact).toContain('LaunchOverlay');
+    expect(overlay).toContain('createPortal');
+    expect(overlay).toContain('launch-mark');
     const css = read('app/globals.css');
-    expect(css).toContain('@keyframes launch-mark');
+    expect(css).toContain('@keyframes launch-mark-fly');
     expect(css).toMatch(/\.launch\s*\{[^}]*position:\s*fixed/);
+  });
+
+  it('dissolves the tile frame and keeps the mark until the page changes', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes launch-mark-fly\s*\{[\s\S]*?scale\(6\.4\)/);
+    expect(css).toMatch(/@keyframes launch-mark-fly\s*\{[\s\S]*?border-color:\s*rgba\(38, 60, 78, 0\)/);
+    const contact = read('app/components/ContactSection.tsx');
+    expect(contact).toContain('visibilitychange');
+    expect(contact).toMatch(/openSocial\(social\)[\s\S]*?setLaunch\(null\)/);
+  });
+
+  it('plays the same mark transition when switching views', () => {
+    const shell = read('app/components/SiteShell.tsx');
+    expect(shell).toContain('LaunchOverlay');
+    expect(shell).toContain("phase: 'out'");
+    expect(shell).toContain('BrandGlyph');
+    const css = read('app/globals.css');
+    expect(css).toContain('@keyframes launch-mark-in');
+    expect(css).toContain('@keyframes launch-mark-out');
+    expect(css).toContain('@keyframes launch-fill-out');
+  });
+
+  it('shares one brand mark between the header, icon and transition', () => {
+    const nav = read('app/components/Navbar.tsx');
+    expect(nav).toContain('BrandGlyph');
+    expect(nav).toContain('ASADBEK');
+    expect(read('app/components/BrandGlyph.tsx')).toContain('#e2b264');
+    expect(read('app/icon.svg')).toContain('#e2b264');
   });
 
   it('has no animation library or glass effect', () => {

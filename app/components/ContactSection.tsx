@@ -1,16 +1,17 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useTranslationStore } from '../../i18n/store';
 import { useReveal } from '../lib/useReveal';
 import { EMAIL, SOCIALS, type Social } from '../lib/socials';
+import LaunchOverlay, { type LaunchRect } from './LaunchOverlay';
 
-const LAUNCH_MS = 720;
+const LAUNCH_MS = 760;
+const HOLD_MS = 2800;
 
 interface Launch {
   social: Social;
-  rect: { left: number; top: number; width: number; height: number };
+  rect: LaunchRect;
 }
 
 function openSocial(social: Social) {
@@ -31,7 +32,8 @@ export default function ContactSection() {
   const revealRef = useReveal<HTMLElement>(0.1);
   const [copied, setCopied] = useState(false);
   const [launch, setLaunch] = useState<Launch | null>(null);
-  const timerRef = useRef<number | null>(null);
+  const launchTimer = useRef<number | null>(null);
+  const holdTimer = useRef<number | null>(null);
 
   useEffect(() => {
     if (!copied) return;
@@ -39,9 +41,21 @@ export default function ContactSection() {
     return () => clearTimeout(timer);
   }, [copied]);
 
+  // The mark stays on screen while the destination loads; it is only taken away
+  // once our tab is hidden by the new page, or after a short grace period.
+  useEffect(() => {
+    if (!launch) return;
+    const onVisibility = () => {
+      if (document.hidden) setLaunch(null);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [launch]);
+
   useEffect(
     () => () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (launchTimer.current) window.clearTimeout(launchTimer.current);
+      if (holdTimer.current) window.clearTimeout(holdTimer.current);
     },
     []
   );
@@ -68,22 +82,12 @@ export default function ContactSection() {
       social,
       rect: { left: box.left, top: box.top, width: box.width, height: box.height },
     });
-    timerRef.current = window.setTimeout(() => {
-      setLaunch(null);
+
+    launchTimer.current = window.setTimeout(() => {
       openSocial(social);
+      holdTimer.current = window.setTimeout(() => setLaunch(null), HOLD_MS);
     }, LAUNCH_MS);
   }, []);
-
-  const launchStyle = launch
-    ? ({
-        left: launch.rect.left,
-        top: launch.rect.top,
-        width: launch.rect.width,
-        height: launch.rect.height,
-        '--dx': `${window.innerWidth / 2 - (launch.rect.left + launch.rect.width / 2)}px`,
-        '--dy': `${window.innerHeight / 2 - (launch.rect.top + launch.rect.height / 2)}px`,
-      } as CSSProperties)
-    : undefined;
 
   const LaunchIcon = launch?.social.icon;
 
@@ -150,24 +154,18 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {launch &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div className="launch" aria-hidden="true">
-            <div className="launch-fill" />
-            <div className="launch-mark" style={launchStyle}>
-              {LaunchIcon ? (
-                <LaunchIcon />
-              ) : (
-                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.3">
-                  <rect x="1.5" y="3" width="11" height="8" />
-                  <path d="M1.5 3.5l5.5 4 5.5-4" />
-                </svg>
-              )}
-            </div>
-          </div>,
-          document.body
-        )}
+      {launch && (
+        <LaunchOverlay rect={launch.rect}>
+          {LaunchIcon ? (
+            <LaunchIcon />
+          ) : (
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.3">
+              <rect x="1.5" y="3" width="11" height="8" />
+              <path d="M1.5 3.5l5.5 4 5.5-4" />
+            </svg>
+          )}
+        </LaunchOverlay>
+      )}
     </section>
   );
 }

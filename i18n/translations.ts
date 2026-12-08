@@ -26,8 +26,7 @@ export const translations = {
       metaFocusValue: 'Web platforms, tools, interfaces',
       metaStatus: 'Status',
       metaStatusValue: 'Open to work',
-      portraitCaption: '2026',
-      portraitRole: 'Asadbek Asadov',
+      portraitCaption: 'Winter 2026',
     },
     about: {
       title: 'Building for',
@@ -112,8 +111,7 @@ export const translations = {
       metaFocusValue: 'Веб-платформы, инструменты, интерфейсы',
       metaStatus: 'Статус',
       metaStatusValue: 'Открыт к работе',
-      portraitCaption: '2026',
-      portraitRole: 'Асадбек Асадов',
+      portraitCaption: 'Зима 2026',
     },
     about: {
       title: 'Строю',
@@ -198,8 +196,7 @@ export const translations = {
       metaFocusValue: 'Veb-platformalar, asboblar, interfeyslar',
       metaStatus: 'Holat',
       metaStatusValue: 'Işga oçiq',
-      portraitCaption: '2026',
-      portraitRole: 'Asadbek Asadov',
+      portraitCaption: 'Qiş 2026',
     },
     about: {
       title: 'Uzoq muddat uçun',

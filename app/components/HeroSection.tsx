@@ -48,7 +48,6 @@ export default function HeroSection() {
               />
             </div>
             <figcaption className="portrait-tag">
-              <span>{t.hero.portraitRole}</span>
               <strong>{t.hero.portraitCaption}</strong>
             </figcaption>
           </figure>

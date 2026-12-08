@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
+import BrandGlyph from './BrandGlyph';
 import { useTranslationStore } from '../../i18n/store';
 import { EMAIL } from '../lib/socials';
 
@@ -91,18 +92,11 @@ export default function Navbar({ onDocumentView }: { onDocumentView: () => void 
           }}
           aria-label="AsadovDev, back to top"
         >
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 18 18" shapeRendering="crispEdges">
-              <rect x="6" y="0" width="6" height="3" fill="#eef4fb" />
-              <rect x="3" y="3" width="3" height="6" fill="#eef4fb" />
-              <rect x="12" y="3" width="3" height="6" fill="#eef4fb" />
-              <rect x="3" y="9" width="12" height="3" fill="#e2b264" />
-              <rect x="0" y="12" width="3" height="6" fill="#eef4fb" />
-              <rect x="15" y="12" width="3" height="6" fill="#eef4fb" />
-            </svg>
+          <span className="brand-mark">
+            <BrandGlyph />
           </span>
           <span className="brand-name">
-            ASADOV<span>DEV</span>.UZ
+            ASADBEK <span>ASADOV</span>
           </span>
         </a>
 
