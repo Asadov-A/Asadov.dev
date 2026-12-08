@@ -91,7 +91,6 @@ export default function SiteShell() {
               Telegram
             </a>
           </div>
-          <p>{t.footer.built}</p>
         </div>
       </footer>
     </>

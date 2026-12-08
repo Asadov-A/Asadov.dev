@@ -901,37 +901,6 @@ svg {
   line-height: 1.5;
 }
 
-.focus {
-  margin-top: 16px;
-  border: 2px solid var(--line-soft);
-  background: rgba(9, 19, 29, 0.72);
-  padding: 20px;
-}
-.focus h3 {
-  font-family: var(--font-label-stack);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 14px;
-}
-.focus li {
-  display: flex;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--mist);
-  line-height: 1.6;
-  padding: 7px 0;
-}
-.focus li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-top: 9px;
-  background: var(--pine);
-  flex-shrink: 0;
-}
-
 /* ---------- Projects ---------- */
 
 .section-head-side {
@@ -974,7 +943,7 @@ svg {
   gap: 16px;
   padding: 4px 0 12px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -986,7 +955,6 @@ svg {
 }
 .project-rail .project-card {
   flex: 0 0 356px;
-  scroll-snap-align: start;
 }
 
 .project-card {
@@ -1510,6 +1478,54 @@ svg {
   color: var(--gold);
 }
 
+/* ---------- Contact launch ---------- */
+
+.launch {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+}
+.launch-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-950);
+  opacity: 0;
+  animation: launch-fill 720ms var(--ease) forwards;
+}
+.launch-mark {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  background: var(--ink-800);
+  color: var(--snow);
+  box-shadow: 6px 6px 0 rgba(1, 4, 8, 0.45);
+  will-change: transform;
+  animation: launch-mark 720ms cubic-bezier(0.22, 0.72, 0.24, 1) forwards;
+}
+.launch-mark svg {
+  width: 60%;
+  height: 60%;
+}
+
+@keyframes launch-fill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes launch-mark {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(4.6);
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .footer {
@@ -1668,7 +1684,40 @@ svg {
 }
 .doc-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
+}
+.doc-langs {
+  display: flex;
+  margin-right: 4px;
+}
+.doc-lang {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 7px 9px;
+  border: 1px solid #cfcfcf;
+  border-right-width: 0;
+  background: #ffffff;
+  color: #5c5c5c;
+  cursor: pointer;
+  transition: background 120ms linear, color 120ms linear;
+}
+.doc-lang:first-child {
+  border-radius: 2px 0 0 2px;
+}
+.doc-lang:last-child {
+  border-right-width: 1px;
+  border-radius: 0 2px 2px 0;
+}
+.doc-lang:hover {
+  color: #141414;
+  background: #f2f2f2;
+}
+.doc-lang[data-active="true"] {
+  background: #141414;
+  border-color: #141414;
+  color: #ffffff;
 }
 .doc-btn {
   font-family: "Segoe UI", Arial, sans-serif;
@@ -2044,15 +2093,131 @@ html.doc-mode ::selection {
   }
 }
 
-@media print {
-  .doc-bar {
-    display: none;
+/* ---------- Cyrillic display face ---------- */
+
+/* Pixelify Sans loses Cyrillic legibility (О/С, Т, Ы), so Russian headings
+   switch to the arcade pixel face, which keeps every letter distinct. */
+html[lang="ru"] {
+  --font-display-stack: var(--font-brand-pixel), var(--font-text-sans), sans-serif;
+}
+html[lang="ru"] .hero-title {
+  font-size: clamp(1.55rem, 3.5vw, 2.75rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+html[lang="ru"] .section-title {
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+html[lang="ru"] .dialog-title {
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+@media (max-width: 720px) {
+  html[lang="ru"] .hero-title {
+    font-size: clamp(1.25rem, 5.6vw, 1.65rem);
   }
-  .doc-page {
-    padding: 0;
-    max-width: none;
-  }
-  .doc-root {
-    font-size: 12pt;
+  html[lang="ru"] .section-title {
+    font-size: clamp(1rem, 4.4vw, 1.3rem);
   }
 }
+
+/* ---------- Print ---------- */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  html,
+  body,
+  .doc-root {
+    background: #ffffff !important;
+    color: #141414;
+  }
+  /* 100vh forces a phantom second page, and the sticky bar eats the first. */
+  .doc-root {
+    min-height: 0;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .doc-bar {
+    display: none !important;
+  }
+  .doc-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    padding-bottom: 10pt;
+    margin-bottom: 14pt;
+    break-inside: avoid;
+  }
+  .doc-name {
+    font-size: 24pt;
+    margin-bottom: 2pt;
+  }
+  .doc-role {
+    font-size: 11pt;
+    margin-bottom: 6pt;
+  }
+  .doc-contact {
+    font-size: 9.5pt;
+    gap: 2pt 12pt;
+  }
+  .doc-section {
+    margin-bottom: 13pt;
+  }
+  .doc-section h2 {
+    font-size: 9pt;
+    letter-spacing: 0.12em;
+    padding-bottom: 3pt;
+    margin-bottom: 7pt;
+    break-after: avoid;
+  }
+  .doc-section p {
+    margin-bottom: 5pt;
+  }
+  .doc-list > li {
+    padding: 5pt 0;
+    break-inside: avoid;
+  }
+  .doc-item-desc {
+    font-size: 10pt;
+    margin-top: 2pt;
+  }
+  .doc-item-meta {
+    font-size: 9pt;
+  }
+  .doc-skill-row {
+    font-size: 10pt;
+    padding: 3pt 0;
+    break-inside: avoid;
+  }
+  .doc-skill-row dt {
+    font-size: 8.5pt;
+  }
+  .doc-inline {
+    gap: 2pt 8pt;
+  }
+  .doc-inline li::after {
+    margin-left: 8pt;
+  }
+  .doc-foot {
+    margin-top: 14pt;
+    padding-top: 6pt;
+    font-size: 9pt;
+    break-inside: avoid;
+    break-before: avoid;
+  }
+  a,
+  .doc-contact a {
+    border-bottom: 0;
+    color: #141414;
+  }
+}
+

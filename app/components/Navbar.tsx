@@ -89,7 +89,7 @@ export default function Navbar({ onDocumentView }: { onDocumentView: () => void 
             event.preventDefault();
             goTo('hero');
           }}
-          aria-label="AsadovDev — back to top"
+          aria-label="AsadovDev, back to top"
         >
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 18 18" shapeRendering="crispEdges">

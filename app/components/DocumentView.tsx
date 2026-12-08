@@ -7,6 +7,8 @@ import { SKILL_GROUPS } from '../lib/skills';
 import { EMAIL, SOCIALS } from '../lib/socials';
 import { TOOLS } from './ToolsSection';
 
+const LOCALES = ['en', 'ru', 'uz'] as const;
+
 const LABELS = {
   en: {
     bar: 'Curriculum vitae',
@@ -20,7 +22,8 @@ const LABELS = {
     contact: 'Contact',
     updated: 'Updated December 2026',
     role: 'Full-stack developer · Tashkent, Uzbekistan',
-    languageList: ['Uzbek — native', 'Russian — fluent', 'English — professional'],
+    location: 'Tashkent, Uzbekistan (UTC+5)',
+    languageList: ['Uzbek (native)', 'Russian (fluent)', 'English (professional)'],
   },
   ru: {
     bar: 'Резюме',
@@ -34,7 +37,8 @@ const LABELS = {
     contact: 'Контакты',
     updated: 'Обновлено: декабрь 2026',
     role: 'Full-stack разработчик · Ташкент, Узбекистан',
-    languageList: ['Узбекский — родной', 'Русский — свободно', 'Английский — профессиональный'],
+    location: 'Ташкент, Узбекистан (UTC+5)',
+    languageList: ['Узбекский (родной)', 'Русский (свободно)', 'Английский (профессиональный)'],
   },
   uz: {
     bar: 'Rezyume',
@@ -47,13 +51,14 @@ const LABELS = {
     languages: 'Tillar',
     contact: 'Aloqa',
     updated: 'Yangilangan: dekabr 2026',
-    role: 'Full-stack dasturçi · Töşkent, Özbekiston',
-    languageList: ['Özbek — ona tili', 'Rus — erkin', 'Ingliz — kasbiy'],
+    role: 'Full-stack dasturçi · Toşkent, Özbekiston',
+    location: 'Toşkent, Özbekiston (UTC+5)',
+    languageList: ['Özbek (ona tili)', 'Rus (erkin)', 'Ingliz (kasbiy)'],
   },
 };
 
 export default function DocumentView({ onExit }: { onExit: () => void }) {
-  const { t, locale } = useTranslationStore();
+  const { t, locale, setLocale } = useTranslationStore();
   const labels = LABELS[locale];
   const age = getAge();
 
@@ -65,6 +70,20 @@ export default function DocumentView({ onExit }: { onExit: () => void }) {
         <div className="doc-bar-inner">
           <span className="doc-bar-label">{labels.bar}</span>
           <div className="doc-actions">
+            <div className="doc-langs" role="group" aria-label="Language">
+              {LOCALES.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  className="doc-lang"
+                  data-active={locale === code}
+                  aria-pressed={locale === code}
+                  onClick={() => setLocale(code)}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
             <button type="button" className="doc-btn" onClick={() => window.print()}>
               {labels.print}
             </button>
@@ -106,7 +125,7 @@ export default function DocumentView({ onExit }: { onExit: () => void }) {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0 }}>
                     <span className="doc-item-name">{project.name}</span>
-                    {' — '}
+                    {' · '}
                     <span>{project.category[locale]}</span>
                     <span className="doc-item-desc">{project.description[locale]}</span>
                   </p>
@@ -167,7 +186,7 @@ export default function DocumentView({ onExit }: { onExit: () => void }) {
                 {' · '}
               </span>
             ))}
-            Tashkent, Uzbekistan (UTC+5)
+            {labels.location}
           </p>
         </section>
 

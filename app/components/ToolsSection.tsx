@@ -65,8 +65,8 @@ export const TOOLS: Tool[] = [
     category: IDE,
     description: {
       en: 'Visual Studio Code is my primary code editor, with an extension setup tuned for TypeScript and React.',
-      ru: 'Visual Studio Code — мой основной редактор кода с настройкой расширений под TypeScript и React.',
-      uz: 'Visual Studio Code — TypeScript va React uçun moslaştirilgan plaginlar bilan asosiy kod muharririm.',
+      ru: 'Visual Studio Code: мой основной редактор кода с настройкой расширений под TypeScript и React.',
+      uz: 'Visual Studio Code: TypeScript va React uçun moslaştirilgan plaginlar bilan asosiy kod muharririm.',
     },
     useCase: {
       en: 'Main development environment for every project.',
@@ -442,7 +442,7 @@ function ToolTile({
         className="tool-tile"
         tabIndex={ghost ? -1 : undefined}
         onClick={(event) => onOpen?.(tool, event.currentTarget)}
-        aria-label={`${tool.name} — ${tool.category[locale]}`}
+        aria-label={`${tool.name}, ${tool.category[locale]}`}
       >
         <span className="tool-mark" aria-hidden="true">
           <ToolMark tool={tool} />

@@ -16,21 +16,56 @@ export default function ProjectsSection() {
   const railRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const setWidthRef = useRef(0);
+  const frameRef = useRef(0);
 
   const close = useCallback(() => setSelected(null), []);
 
+  // Measure one full set once and keep it cached: reading scrollWidth inside the
+  // scroll handler forces a layout on every frame and is what made the rail stutter.
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
-    rail.scrollLeft = rail.scrollWidth / 3;
+
+    const measure = () => {
+      const first = rail.children[0] as HTMLElement | undefined;
+      const next = rail.children[PROJECTS.length] as HTMLElement | undefined;
+      if (first && next) {
+        setWidthRef.current = next.offsetLeft - first.offsetLeft;
+      } else {
+        setWidthRef.current = rail.scrollWidth / 3;
+      }
+    };
+
+    measure();
+    rail.scrollLeft = setWidthRef.current;
+
+    let lastWidth = rail.clientWidth;
+    const observer = new ResizeObserver(() => {
+      // Only re-centre on a real width change, never on mobile height shifts.
+      if (rail.clientWidth === lastWidth) return;
+      lastWidth = rail.clientWidth;
+      measure();
+      rail.scrollLeft = setWidthRef.current;
+    });
+    observer.observe(rail);
+
+    return () => {
+      observer.disconnect();
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    };
   }, []);
 
   const loopRail = useCallback(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const setWidth = rail.scrollWidth / 3;
-    if (rail.scrollLeft < setWidth * 0.5) rail.scrollLeft += setWidth;
-    else if (rail.scrollLeft > setWidth * 1.5) rail.scrollLeft -= setWidth;
+    if (frameRef.current) return;
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = 0;
+      const rail = railRef.current;
+      const setWidth = setWidthRef.current;
+      if (!rail || !setWidth) return;
+      if (rail.scrollLeft < setWidth * 0.5) rail.scrollLeft += setWidth;
+      else if (rail.scrollLeft > setWidth * 1.5) rail.scrollLeft -= setWidth;
+    });
   }, []);
 
   const scrollRail = (direction: -1 | 1) => {
@@ -113,7 +148,7 @@ export default function ProjectsSection() {
                 triggerRef.current = event.currentTarget;
                 setSelected(project);
               }}
-              aria-label={`${project.name} — ${t.projects.open}`}
+              aria-label={`${project.name}, ${t.projects.open}`}
             >
               <span className="project-top">
                 <span className="project-logo">

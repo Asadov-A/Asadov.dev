@@ -13,7 +13,7 @@ export const translations = {
       portfolio: 'Portfolio',
     },
     hero: {
-      kicker: 'Asadbek Asadov — full-stack developer',
+      kicker: 'Asadbek Asadov · full-stack developer',
       title: 'Web products',
       titleAccent: 'built to last.',
       description:
@@ -26,23 +26,17 @@ export const translations = {
       metaFocusValue: 'Web platforms, tools, interfaces',
       metaStatus: 'Status',
       metaStatusValue: 'Open to work',
-      portraitCaption: 'Winter 2026',
-      portraitRole: 'Full-stack developer',
+      portraitCaption: '2026',
+      portraitRole: 'Asadbek Asadov',
     },
     about: {
       title: 'Building for',
       titleAccent: 'the long run.',
       lead: 'A short look at how I work and what I am building right now.',
       p2: 'My core stack is Next.js, React, Vue.js, Nuxt.js, and TypeScript on the frontend, with a strong emphasis on performance, scalable structure, and considered interface work. On the backend I work with Node.js, Express, PostgreSQL, and SQLite.',
-      p3: 'I care about how things are built — not only that they work, but that they are structured to last, easy to maintain, and pleasant to use.',
+      p3: 'I care about how things are built. Not only that they work, but that they are structured to last, easy to maintain, and pleasant to use.',
       p4: 'Beyond the web I build games with Unity, study product design, and keep a small set of tools sharp enough to take an idea from sketch to shipped product.',
-      languages: 'I speak Uzbek, Russian, and English — and write code in all three.',
-      focusTitle: 'Currently working on',
-      focusItems: [
-        'Full-stack products with Next.js, React, Vue and Node.js',
-        'Application architecture and performance',
-        'Turning rough ideas into shipped, usable software',
-      ],
+      languages: 'I speak Uzbek, Russian, and English, and I write code in all three.',
       stats: {
         frontend: 'Frontend',
         frontendDesc: 'Next.js, React, Vue',
@@ -91,7 +85,6 @@ export const translations = {
     },
     footer: {
       tagline: 'Built in Tashkent.',
-      built: 'Next.js · React · TypeScript',
     },
   },
   ru: {
@@ -106,7 +99,7 @@ export const translations = {
       portfolio: 'Портфолио',
     },
     hero: {
-      kicker: 'Асадбек Асадов — full-stack разработчик',
+      kicker: 'Асадбек Асадов · full-stack разработчик',
       title: 'Веб-продукты,',
       titleAccent: 'сделанные надолго.',
       description:
@@ -119,23 +112,17 @@ export const translations = {
       metaFocusValue: 'Веб-платформы, инструменты, интерфейсы',
       metaStatus: 'Статус',
       metaStatusValue: 'Открыт к работе',
-      portraitCaption: 'Зима 2026',
-      portraitRole: 'Full-stack разработчик',
+      portraitCaption: '2026',
+      portraitRole: 'Асадбек Асадов',
     },
     about: {
       title: 'Строю',
       titleAccent: 'всерьёз и надолго.',
       lead: 'Коротко о том, как я работаю и что делаю сейчас.',
-      p2: 'Основной стек на фронтенде — Next.js, React, Vue.js, Nuxt.js и TypeScript, с упором на производительность, масштабируемую структуру и выверенные интерфейсы. На бэкенде работаю с Node.js, Express, PostgreSQL и SQLite.',
+      p2: 'Основной стек на фронтенде: Next.js, React, Vue.js, Nuxt.js и TypeScript, с упором на производительность, масштабируемую структуру и выверенные интерфейсы. На бэкенде работаю с Node.js, Express, PostgreSQL и SQLite.',
       p3: 'Мне важно, как именно всё устроено: не просто чтобы работало, а чтобы держалось годами, легко поддерживалось и было приятным в использовании.',
       p4: 'Помимо веба делаю игры на Unity, изучаю продуктовый дизайн и держу небольшой набор инструментов в форме, чтобы доводить идею от наброска до готового продукта.',
-      languages: 'Говорю на узбекском, русском и английском — и пишу код на всех трёх.',
-      focusTitle: 'Сейчас в работе',
-      focusItems: [
-        'Full-stack продукты на Next.js, React, Vue и Node.js',
-        'Архитектура приложений и производительность',
-        'Превращение идей в готовый рабочий продукт',
-      ],
+      languages: 'Говорю на узбекском, русском и английском и пишу код на всех трёх.',
       stats: {
         frontend: 'Фронтенд',
         frontendDesc: 'Next.js, React, Vue',
@@ -167,7 +154,7 @@ export const translations = {
     projects: {
       title: 'Избранные',
       titleAccent: 'работы.',
-      lead: 'Продукты и эксперименты — с честным статусом на сегодняшний день.',
+      lead: 'Продукты и эксперименты с честным статусом на сегодняшний день.',
       open: 'Подробнее',
       close: 'Закрыть',
       visit: 'Открыть проект',
@@ -184,7 +171,6 @@ export const translations = {
     },
     footer: {
       tagline: 'Сделано в Ташкенте.',
-      built: 'Next.js · React · TypeScript',
     },
   },
   uz: {
@@ -199,7 +185,7 @@ export const translations = {
       portfolio: 'Portfolio',
     },
     hero: {
-      kicker: 'Asadbek Asadov — full-stack dasturçi',
+      kicker: 'Asadbek Asadov · full-stack dasturçi',
       title: 'Uzoq xizmat qiladigan',
       titleAccent: 'veb-mahsulotlar.',
       description:
@@ -207,28 +193,22 @@ export const translations = {
       ctaProjects: 'Tanlangan işlar',
       ctaContact: 'Boğlaniş',
       metaLocation: 'Joylaşuv',
-      metaLocationValue: 'Töşkent, Özbekiston',
+      metaLocationValue: 'Toşkent, Özbekiston',
       metaFocus: 'Yo‘naliş',
       metaFocusValue: 'Veb-platformalar, asboblar, interfeyslar',
       metaStatus: 'Holat',
       metaStatusValue: 'Işga oçiq',
-      portraitCaption: 'Qiş 2026',
-      portraitRole: 'Full-stack dasturçi',
+      portraitCaption: '2026',
+      portraitRole: 'Asadbek Asadov',
     },
     about: {
       title: 'Uzoq muddat uçun',
       titleAccent: 'qurilgan mahsulotlar.',
       lead: 'Qanday işlaşim va hozir nima ustida işlayotganim haqida qisqaça.',
-      p2: 'Frontenddagi asosiy stekim Next.js, React, Vue.js, Nuxt.js va TypeScript — unumdorlik, kengayuvçan tuzilma va puxta interfeysga e’tibor bilan. Backendda Node.js, Express, PostgreSQL va SQLite bilan işlayman.',
+      p2: 'Frontenddagi asosiy stekim: Next.js, React, Vue.js, Nuxt.js va TypeScript, unumdorlik, kengayuvçan tuzilma va puxta interfeysga e’tibor bilan. Backendda Node.js, Express, PostgreSQL va SQLite bilan işlayman.',
       p3: 'Menga nafaqat işlaşi, balki uzoq yillar xizmat qilişi, oson qöllab-quvvatlanişi va foydalanişga qulay bölişi muhim.',
       p4: 'Vebdan taşqari Unity’da öyin yarataman, mahsulot dizaynini örganaman va ğoyani eskizdan tayyor mahsulotga yetkazish uçun kiçik asboblar töplamini doim şay holatda saqlayman.',
-      languages: 'Özbek, rus va ingliz tillarida gaplaşaman — va uçalasida kod yozaman.',
-      focusTitle: 'Hozir ustida işlayapman',
-      focusItems: [
-        'Next.js, React, Vue va Node.js’da full-stack mahsulotlar',
-        'Ilova arxitekturasi va unumdorlik',
-        'Ğoyalarni tayyor, işlatiladigan dasturiy ta’minotga aylantiriş',
-      ],
+      languages: 'Özbek, rus va ingliz tillarida gaplaşaman va uçalasida kod yozaman.',
       stats: {
         frontend: 'Frontend',
         frontendDesc: 'Next.js, React, Vue',
@@ -241,7 +221,7 @@ export const translations = {
       factRole: 'Rol',
       factRoleValue: 'Full-stack dasturçi',
       factBased: 'Joylaşuv',
-      factBasedValue: 'Töşkent, Özbekiston · UTC+5',
+      factBasedValue: 'Toşkent, Özbekiston · UTC+5',
       factFocus: 'Yo‘naliş',
       factFocusValue: 'Veb-platformalar, asboblar, öyinlar',
       factLanguages: 'Tillar',
@@ -260,7 +240,7 @@ export const translations = {
     projects: {
       title: 'Tanlangan',
       titleAccent: 'işlar.',
-      lead: 'Mahsulotlar va tajribalar — har biri bugungi holati bilan halol körsatilgan.',
+      lead: 'Mahsulotlar va tajribalar, har biri bugungi holati bilan halol körsatilgan.',
       open: 'Batafsil',
       close: 'Yopish',
       visit: 'Loyihani oçiş',
@@ -276,8 +256,7 @@ export const translations = {
       note: 'Yoki uşbu kanallardan birida yozing.',
     },
     footer: {
-      tagline: 'Töşkentda yaratilgan.',
-      built: 'Next.js · React · TypeScript',
+      tagline: 'Toşkentda yaratilgan.',
     },
   },
 };

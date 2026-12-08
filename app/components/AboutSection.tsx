@@ -62,15 +62,6 @@ export default function AboutSection() {
                 ))}
               </dl>
             </div>
-
-            <div className="focus">
-              <h3>{t.about.focusTitle}</h3>
-              <ul>
-                {t.about.focusItems.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </div>

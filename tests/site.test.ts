@@ -47,6 +47,12 @@ describe('Uzbek orthography', () => {
     expect(bad).toEqual([]);
   });
 
+  it('keeps em dashes out of the copy', () => {
+    for (const file of ['i18n/translations.ts', 'app/components/DocumentView.tsx', 'app/components/ToolsSection.tsx']) {
+      expect(read(file), file).not.toContain('—');
+    }
+  });
+
   it('keeps the Uzbek language label', () => {
     const switcher = read('app/components/LanguageSwitcher.tsx');
     expect(switcher).toContain('Özbekça');
@@ -88,6 +94,17 @@ describe('Projects', () => {
     const css = read('app/globals.css');
     expect(css).toMatch(/\.project-rail\s*\{[^}]*display:\s*flex/);
     expect(css).toMatch(/\.project-rail\s*\{[^}]*overflow-x:\s*auto/);
+  });
+
+  it('loops the rail without measuring layout on every scroll frame', () => {
+    const section = read('app/components/ProjectsSection.tsx');
+    expect(section).toContain('ResizeObserver');
+    expect(section).toContain('requestAnimationFrame');
+    expect(section).not.toMatch(/onScroll[^\n]*scrollWidth/);
+    const css = read('app/globals.css');
+    // Snapping fights the wrap-around jump and stutters the rail.
+    expect(css).not.toContain('scroll-snap-type');
+    expect(css).not.toContain('scroll-snap-align');
   });
 });
 
@@ -142,6 +159,26 @@ describe('Header and document view', () => {
     expect(css).toMatch(/\.doc-root\s*\{[^}]*background:\s*#ffffff/);
     expect(css).toMatch(/html\.doc-mode[\s\S]*?background:\s*#ffffff/);
     expect(doc).not.toContain('className="scene');
+  });
+
+  it('prints on its own with an A4 page and no phantom sheet', () => {
+    expect(css).toContain('@page');
+    expect(css).toMatch(/@page\s*\{[^}]*size:\s*A4/);
+    expect(css).toMatch(/@media print\s*\{[\s\S]*?\.doc-root\s*\{[^}]*min-height:\s*0/);
+    expect(css).toMatch(/@media print\s*\{[\s\S]*?\.doc-bar\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/\.doc-foot\s*\{[^}]*break-before:\s*avoid/);
+  });
+
+  it('switches language inside the document without icons', () => {
+    expect(doc).toContain('setLocale');
+    expect(doc).toContain('doc-lang');
+    expect(doc).not.toContain('LanguageSwitcher');
+  });
+
+  it('uses the brand mark as the site icon', () => {
+    const icon = read('app/icon.svg');
+    expect(icon).toContain('#e2b264');
+    expect(existsSync(join(root, 'app/icon.svg'))).toBe(true);
   });
 
   it('keeps the header on a single row', () => {
@@ -213,6 +250,15 @@ describe('Content sections', () => {
     expect(switcher).toContain('<svg');
     const config = read('next.config.ts');
     expect(config).not.toContain('flagcdn');
+  });
+
+  it('launches a contact channel with an expanding icon', () => {
+    const contact = read('app/components/ContactSection.tsx');
+    expect(contact).toContain('launch-mark');
+    expect(contact).toContain('createPortal');
+    const css = read('app/globals.css');
+    expect(css).toContain('@keyframes launch-mark');
+    expect(css).toMatch(/\.launch\s*\{[^}]*position:\s*fixed/);
   });
 
   it('has no animation library or glass effect', () => {
