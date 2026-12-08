@@ -36,5 +36,9 @@ export default function ProjectLogo({ kind, className }: ProjectLogoProps) {
     );
   }
 
-  return <Image src={src} alt="" width={48} height={48} className={className} aria-hidden />;
+  // The marks render at 30px, so ask for 96px sources: the 48px versions were
+  // re-encoded small enough to look like soft PNGs on high-density screens.
+  return (
+    <Image src={src} alt="" width={96} height={96} sizes="30px" quality={90} className={className} aria-hidden />
+  );
 }
