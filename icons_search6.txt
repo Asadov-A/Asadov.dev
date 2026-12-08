@@ -1,2 +1,0 @@
-export declare const AiFillOpenAI: IconType;
-export declare const AiOutlineOpenAI: IconType;

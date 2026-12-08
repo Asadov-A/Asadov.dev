@@ -1,191 +1,170 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import ThemeToggle from './ThemeToggle';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslationStore } from '../../i18n/store';
+import { EMAIL } from '../lib/socials';
 
-export default function Navbar() {
+const SECTION_IDS = ['hero', 'about', 'projects', 'skills', 'tools', 'contact'];
+
+export default function Navbar({ onDocumentView }: { onDocumentView: () => void }) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState('hero');
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [active, setActive] = useState('hero');
+  const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const [headerH, setHeaderH] = useState(72);
+  const [headerHeight, setHeaderHeight] = useState(72);
   const { t } = useTranslationStore();
 
-  const NAV_ITEMS = [
+  const links = [
     { id: 'hero', label: t.nav.home },
     { id: 'about', label: t.nav.about },
-    { id: 'skills', label: t.nav.skills },
-    { id: 'ai-tools', label: t.nav.aiTools },
     { id: 'projects', label: t.nav.projects },
+    { id: 'skills', label: t.nav.skills },
+    { id: 'tools', label: t.nav.tools },
+    { id: 'contact', label: t.nav.contact },
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const update = () => setHeaderH(headerRef.current?.getBoundingClientRect().height ?? 72);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    const measure = () => setHeaderHeight(headerRef.current?.getBoundingClientRect().height ?? 72);
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
   }, []);
 
   useEffect(() => {
-    const allIds = ['hero', 'about', 'skills', 'ai-tools', 'projects', 'contact'];
-    const observers: IntersectionObserver[] = [];
-    allIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
+    const observers = SECTION_IDS.map((id) => {
+      const element = document.getElementById(id);
+      if (!element) return null;
+      const observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) setActiveId(id);
+          if (entry.isIntersecting) setActive(id);
         },
-        { threshold: 0.4 }
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
       );
-      obs.observe(el);
-      observers.push(obs);
+      observer.observe(element);
+      return observer;
     });
-    return () => observers.forEach((o) => o.disconnect());
+    return () => observers.forEach((observer) => observer?.disconnect());
   }, []);
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+      if (window.innerWidth > 1120) setMenuOpen(false);
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
     };
-    document.addEventListener('keydown', onEsc);
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
-      document.removeEventListener('keydown', onEsc);
+      document.removeEventListener('keydown', onKeyDown);
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
-  const scrollTo = (id: string) => {
-    setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const goTo = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <>
-      <header
-        ref={headerRef}
-        className="fixed top-0 left-0 w-full z-50 transition-[padding] duration-300"
-        style={{ padding: scrolled ? '10px 0' : '20px 0' }}
-      >
-        <div
-          className="absolute inset-0 transition-opacity duration-300"
-          style={{
-            opacity: scrolled ? 1 : 0,
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            backgroundColor: 'var(--bg-primary)',
-            maskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
-            borderBottom: '1px solid rgba(255,255,255,0.06)',
+    <header ref={headerRef} className="header" data-solid={scrolled || menuOpen}>
+      <div className="header-inner">
+        <a
+          href="#hero"
+          className="brand"
+          onClick={(event) => {
+            event.preventDefault();
+            goTo('hero');
           }}
-        />
-
-        <nav className="relative max-w-[1200px] mx-auto px-7 flex items-center justify-between gap-4">
-          <a href="#hero" onClick={(e) => { e.preventDefault(); scrollTo('hero'); }} className="group flex items-center gap-2.5 flex-shrink-0">
-            <span className="font-extrabold text-[17px] tracking-tight leading-none text-[var(--text-primary)]">
-              AsadovDev<span className="gradient-text">.uz</span>
-            </span>
-          </a>
-
-          <div className="hidden md:flex items-center gap-0.5">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className={`relative px-3.5 py-1.5 text-[13.5px] font-medium rounded-lg cursor-pointer transition-all duration-200 ${
-                  activeId === item.id
-                    ? 'text-white bg-indigo-500/15'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.06]'
-                }`}
-              >
-                {item.label}
-                {activeId === item.id && (
-                  <span className="absolute bottom-[-1px] left-1/2 -translate-x-1/2 w-3.5 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-violet-400" />
-                )}
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden md:flex items-center gap-1.5 flex-shrink-0">
-            <LanguageSwitcher />
-            <ThemeToggle />
-            <button
-              onClick={() => scrollTo('contact')}
-              className="relative overflow-hidden ml-1 px-4 py-1.5 text-[13.5px] font-medium text-white rounded-[9px] cursor-pointer transition-all duration-200 hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(99,102,241,0.45)] active:translate-y-0"
-              style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}
-            >
-              <span className="absolute inset-0 bg-gradient-to-br from-white/15 to-transparent pointer-events-none" />
-              {t.nav.contact}
-            </button>
-          </div>
-
-          <div className="md:hidden flex items-center gap-1.5">
-            <LanguageSwitcher />
-            <ThemeToggle />
-            <button
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileOpen}
-              className="w-9 h-9 flex flex-col items-center justify-center gap-[5px] rounded-lg border border-white/[0.09] bg-white/[0.04] cursor-pointer hover:bg-white/10 hover:border-white/[0.18] transition-all duration-200"
-            >
-              <span className={`block w-[18px] h-px bg-[var(--text-primary)] transition-all duration-200 origin-center ${mobileOpen ? 'rotate-45 translate-y-[6px]' : ''}`} />
-              <span className={`block w-[18px] h-px bg-[var(--text-primary)] transition-all duration-200 ${mobileOpen ? 'opacity-0 scale-x-0' : ''}`} />
-              <span className={`block w-[18px] h-px bg-[var(--text-primary)] transition-all duration-200 origin-center ${mobileOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} />
-            </button>
-          </div>
-        </nav>
-      </header>
-
-      <div
-        className="md:hidden fixed left-0 w-full z-40 transition-all duration-300 ease-in-out"
-        style={{
-          top: `${headerH}px`,
-          opacity: mobileOpen ? 1 : 0,
-          pointerEvents: mobileOpen ? 'auto' : 'none',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          backgroundColor: 'var(--bg-primary)',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
-        }}
-      >
-        <div
-          className="transition-all duration-300 ease-in-out overflow-hidden"
-          style={{ maxHeight: mobileOpen ? '288px' : '0px' }}
+          aria-label="AsadovDev — back to top"
         >
-          <div className="px-7 py-4 flex flex-col gap-1">
-            {[...NAV_ITEMS, { id: 'contact', label: t.nav.contact }].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className={`text-left px-3 py-2 text-sm font-medium rounded-lg cursor-pointer transition-all duration-150 ${
-                  activeId === item.id
-                    ? 'text-white bg-indigo-500/15'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.05]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 18 18" shapeRendering="crispEdges">
+              <rect x="6" y="0" width="6" height="3" fill="#eef4fb" />
+              <rect x="3" y="3" width="3" height="6" fill="#eef4fb" />
+              <rect x="12" y="3" width="3" height="6" fill="#eef4fb" />
+              <rect x="3" y="9" width="12" height="3" fill="#e2b264" />
+              <rect x="0" y="12" width="3" height="6" fill="#eef4fb" />
+              <rect x="15" y="12" width="3" height="6" fill="#eef4fb" />
+            </svg>
+          </span>
+          <span className="brand-name">
+            ASADOV<span>DEV</span>.UZ
+          </span>
+        </a>
+
+        <nav className="nav" aria-label="Main">
+          {links.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              className="nav-link"
+              data-active={active === link.id}
+              aria-current={active === link.id ? 'true' : undefined}
+              onClick={() => goTo(link.id)}
+            >
+              {link.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <button type="button" className="mode-btn" onClick={onDocumentView} title={t.nav.document}>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+              <rect x="2" y="1" width="10" height="12" />
+              <path d="M4.5 4.5h5M4.5 7h5M4.5 9.5h3" />
+            </svg>
+            <span>{t.nav.document}</span>
+          </button>
+          <LanguageSwitcher />
+          <button type="button" className="btn btn-small header-cta" onClick={() => goTo('contact')}>
+            {t.nav.contact}
+          </button>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((value) => !value)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </div>
-    </>
+
+      <div className="mobile-menu" data-open={menuOpen} style={{ maxHeight: `calc(100svh - ${headerHeight}px)` }}>
+        <div className="mobile-menu-inner">
+          {links.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              className="nav-link"
+              data-active={active === link.id}
+              onClick={() => goTo(link.id)}
+            >
+              {link.label}
+            </button>
+          ))}
+          <a className="mobile-menu-mail" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }

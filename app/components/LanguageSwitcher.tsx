@@ -1,90 +1,102 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { useTranslationStore } from '../../i18n/store';
-import { Locale } from '../../i18n/translations';
+import type { Locale } from '../../i18n/translations';
 
-const LANGS = [
-  { code: 'en', label: 'English', countryCode: 'gb' },
-  { code: 'ru', label: 'Русский', countryCode: 'ru' },
-  { code: 'uz', label: 'Özbekcha', countryCode: 'uz' },
-] as const;
+const LANGS: { code: Locale; label: string }[] = [
+  { code: 'en', label: 'English' },
+  { code: 'ru', label: 'Русский' },
+  { code: 'uz', label: 'Özbekça' },
+];
 
-function FlagImg({ countryCode, size = 24 }: { countryCode: string; size?: number }) {
+function Flag({ code }: { code: Locale }) {
+  if (code === 'ru') {
+    return (
+      <svg viewBox="0 0 20 14" className="flag" shapeRendering="crispEdges" aria-hidden="true">
+        <rect width="20" height="5" fill="#f4f6f8" />
+        <rect y="5" width="20" height="4" fill="#3a5f9e" />
+        <rect y="9" width="20" height="5" fill="#b34a4a" />
+      </svg>
+    );
+  }
+  if (code === 'uz') {
+    return (
+      <svg viewBox="0 0 20 14" className="flag" shapeRendering="crispEdges" aria-hidden="true">
+        <rect width="20" height="5" fill="#3a72b0" />
+        <rect y="5" width="20" height="1" fill="#b34a4a" />
+        <rect y="6" width="20" height="2" fill="#f4f6f8" />
+        <rect y="8" width="20" height="1" fill="#b34a4a" />
+        <rect y="9" width="20" height="5" fill="#4f8a5f" />
+        <rect x="3" y="1" width="3" height="3" fill="#f4f6f8" />
+        <rect x="7" y="2" width="1" height="1" fill="#f4f6f8" />
+      </svg>
+    );
+  }
   return (
-    <div
-      className="rounded-full overflow-hidden flex-shrink-0"
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src={`https://flagcdn.com/w80/${countryCode}.png`}
-        alt=""
-        width={size}
-        height={size}
-        loading="lazy"
-        className="w-full h-full object-cover"
-      />
-    </div>
+    <svg viewBox="0 0 20 14" className="flag" shapeRendering="crispEdges" aria-hidden="true">
+      <rect width="20" height="14" fill="#2f4a7a" />
+      <path d="M0 0 L20 14 M20 0 L0 14" stroke="#f4f6f8" strokeWidth="3" />
+      <path d="M0 0 L20 14 M20 0 L0 14" stroke="#b34a4a" strokeWidth="1.4" />
+      <rect x="8" width="4" height="14" fill="#f4f6f8" />
+      <rect y="5" width="20" height="4" fill="#f4f6f8" />
+      <rect x="9" width="2" height="14" fill="#b34a4a" />
+      <rect y="6" width="20" height="2" fill="#b34a4a" />
+    </svg>
   );
 }
 
 export default function LanguageSwitcher() {
   const { locale, setLocale } = useTranslationStore();
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  const current = LANGS.find((l) => l.code === locale);
+  const current = LANGS.find((item) => item.code === locale) ?? LANGS[0];
 
   useEffect(() => {
-    const clickOutside = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setIsOpen(false);
+    const onPointerDown = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
-    const escClose = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
     };
-    document.addEventListener('mousedown', clickOutside);
-    document.addEventListener('keydown', escClose);
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('mousedown', clickOutside);
-      document.removeEventListener('keydown', escClose);
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
     };
   }, []);
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="lang-wrap" ref={ref}>
       <button
-        onClick={() => setIsOpen((v) => !v)}
+        type="button"
+        className="lang-btn"
         aria-haspopup="listbox"
-        aria-expanded={isOpen}
-        aria-label={`Select language, current language: ${current?.label ?? 'English'}`}
-        className="w-9 h-9 md:w-auto md:px-4 flex items-center justify-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-secondary)] hover:border-accent transition-all duration-200"
+        aria-expanded={open}
+        aria-label={`Language: ${current.label}`}
+        onClick={() => setOpen((value) => !value)}
       >
-        {current && <FlagImg countryCode={current.countryCode} size={22} />}
-        <span className="hidden md:inline text-xs font-medium">{current?.label}</span>
+        <Flag code={current.code} />
+        <span className="lang-code">{current.code}</span>
       </button>
 
-      <div
-        role="listbox"
-        className={`absolute top-full right-0 mt-2 p-1 bg-[var(--surface)] border border-[var(--border-subtle)] rounded-xl shadow-xl transition-all duration-200 w-40 origin-top-right ${
-          isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
-        }`}
-      >
-        {LANGS.map((l) => (
+      <div className="lang-menu" data-open={open} role="listbox" aria-label="Language">
+        {LANGS.map((lang) => (
           <button
-            key={l.code}
+            key={lang.code}
+            type="button"
             role="option"
-            aria-selected={locale === l.code}
+            aria-selected={locale === lang.code}
+            data-active={locale === lang.code}
+            className="lang-option"
             onClick={() => {
-              setLocale(l.code as Locale);
-              setIsOpen(false);
+              setLocale(lang.code);
+              setOpen(false);
             }}
-            className={`flex items-center gap-3 w-full px-3 py-2.5 hover:bg-[var(--bg-secondary)] rounded-lg text-xs transition-colors duration-150 ${
-              locale === l.code ? 'bg-[var(--bg-secondary)]' : ''
-            }`}
           >
-            <FlagImg countryCode={l.countryCode} size={22} />
-            <span className="font-medium">{l.label}</span>
+            <Flag code={lang.code} />
+            <span>{lang.label}</span>
           </button>
         ))}
       </div>

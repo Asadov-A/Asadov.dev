@@ -1,46 +1,34 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      setProgress(scrollPercent);
-      setShowBackToTop(scrollTop > 600);
+    const onScroll = () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(height > 0 ? (window.scrollY / height) * 100 : 0);
+      setVisible(window.scrollY > 640);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial call
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <>
-      {/* Scroll Progress Bar */}
-      <div 
-        className="scroll-progress" 
-        style={{ width: `${progress}%` }} 
-      />
-
-      {/* Back to Top Button */}
+      <div className="progress" style={{ width: `${progress}%` }} aria-hidden="true" />
       <button
-        onClick={scrollToTop}
-        className={`back-to-top ${showBackToTop ? 'visible' : ''}`}
+        type="button"
+        className="to-top"
+        data-visible={visible}
         aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 15l-6-6-6 6" />
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="M3 10l5-5 5 5" />
         </svg>
       </button>
     </>
